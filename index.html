@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mercado 15D — Plan, Macros &amp; Lista Colombia</title>
+  <meta name="description" content="Plan de comidas de 15 días alto en proteína, contador de macros y lista de mercado para plaza, D1, Ara y Dollarcity en Colombia.">
+  <meta name="theme-color" content="#1d6b43">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d6b43'/%3E%3Cpath d='M7 13h18l-2 11H9z' fill='%23fff'/%3E%3Cpath d='M11 13l4-6M21 13l-4-6' stroke='%23f5a623' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E">
+  <script>
+    // Aplica el tema antes de pintar para evitar parpadeos.
+    try {
+      var t = JSON.parse(localStorage.getItem('mercado15d') || '{}').tema;
+      if (t !== 'claro' && t !== 'oscuro') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'oscuro' : 'claro';
+      document.documentElement.dataset.tema = t;
+    } catch (e) { document.documentElement.dataset.tema = 'claro'; }
+  </script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <!-- Íconos SVG reutilizables -->
+  <svg width="0" height="0" class="sprite" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="i-plan" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
+      <symbol id="i-resumen" viewBox="0 0 24 24"><path d="M4 20h16M7 16v-5M12 16V6M17 16v-8"/></symbol>
+      <symbol id="i-lista" viewBox="0 0 24 24"><path d="M4 9h16l-1.6 10a1.5 1.5 0 0 1-1.5 1.3H7.100a1.500 1.500 0 0 1-1.500-1.300zM8.500 9l3-5.500M15.500 9l-3-5.500"/></symbol>
+      <symbol id="i-guia" viewBox="0 0 24 24"><path d="M12 6.500C10 5 7 4.500 3.500 4.500v14c3.500 0 6.500.5 8.500 2 2-1.500 5-2 8.500-2v-14C17 4.500 14 5 12 6.500zM12 6.500v14"/></symbol>
+      <symbol id="i-luna" viewBox="0 0 24 24"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z"/></symbol>
+      <symbol id="i-sol" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.500v2.500M12 19v2.500M2.500 12H5M19 12h2.500M5.300 5.300L7 7M17 17l1.700 1.700M5.300 18.700L7 17M17 7l1.700-1.700"/></symbol>
+      <symbol id="i-buscar" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.500"/><path d="M16 16l4.500 4.500"/></symbol>
+      <symbol id="i-cambio" viewBox="0 0 24 24"><path d="M4 8.500h14M14.500 5L18 8.500 14.500 12M20 15.500H6M9.500 12L6 15.500 9.500 19"/></symbol>
+      <symbol id="i-reloj" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.500"/><path d="M12 7.500V12l3 2"/></symbol>
+      <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+      <symbol id="i-reset" viewBox="0 0 24 24"><path d="M4.500 12a7.500 7.500 0 1 0 2.500-5.600M4.500 4v4.500H9"/></symbol>
+      <symbol id="i-desayuno" viewBox="0 0 24 24"><path d="M4 9h13v6a4.500 4.500 0 0 1-4.500 4.500h-4A4.500 4.500 0 0 1 4 15zM17 10.500h1.500a2.500 2.500 0 0 1 0 5H17M8 3.500v2.500M13 3.500v2.500"/></symbol>
+      <symbol id="i-almuerzo" viewBox="0 0 24 24"><path d="M3 11.500h18a9 9 0 0 1-5.500 8.300v.7h-7v-.7A9 9 0 0 1 3 11.500zM7 8c0-2 2-2 2-4M12 8c0-2 2-2 2-4"/></symbol>
+      <symbol id="i-merienda" viewBox="0 0 24 24"><path d="M12 7.500c-2-1.500-7.500-1.500-7.500 4.500 0 4.500 3 8.500 5.500 8.500 1 0 1.300-.5 2-.5s1 .5 2 .5c2.500 0 5.500-4 5.500-8.500 0-6-5.500-6-7.500-4.500zM12 7.500C12 5 13 3.500 15 3"/></symbol>
+      <symbol id="i-cena" viewBox="0 0 24 24"><path d="M7 3.500v6a2.500 2.500 0 0 0 5 0v-6M9.500 3.500v17M17.500 20.500v-7H15c0-5 1-8.500 2.500-10z"/></symbol>
+    </defs>
+  </svg>
+
+  <header class="cabecera">
+    <div class="cabecera-fila ancho">
+      <h1><span class="marca">Mercado 15D</span> <span class="lema">Plan, Macros &amp; Lista Colombia</span></h1>
+      <nav class="nav" aria-label="Secciones">
+        <a href="#plan" data-vista="plan"><svg class="ico" aria-hidden="true"><use href="#i-plan"/></svg><span>Plan</span></a>
+        <a href="#resumen" data-vista="resumen"><svg class="ico" aria-hidden="true"><use href="#i-resumen"/></svg><span>Resumen</span></a>
+        <a href="#lista" data-vista="lista"><svg class="ico" aria-hidden="true"><use href="#i-lista"/></svg><span>Lista</span></a>
+        <a href="#guia" data-vista="guia"><svg class="ico" aria-hidden="true"><use href="#i-guia"/></svg><span>Guía</span></a>
+      </nav>
+      <button type="button" class="btn-icono" data-act="tema" id="btn-tema" aria-label="Cambiar a modo oscuro"><svg class="ico" aria-hidden="true"><use href="#i-luna"/></svg></button>
+    </div>
+    <div class="toldo" aria-hidden="true"></div>
+  </header>
+
+  <main id="contenido" class="ancho" tabindex="-1">
+    <noscript><p class="aviso">Esta página necesita JavaScript para mostrar el plan y la lista.</p></noscript>
+
+    <!-- PLAN -->
+    <section id="v-plan" class="vista" aria-labelledby="t-plan">
+      <h2 id="t-plan" class="solo-lector">Plan de 15 días</h2>
+
+      <div class="buscador">
+        <div class="campo-buscar">
+          <svg class="ico" aria-hidden="true"><use href="#i-buscar"/></svg>
+          <label class="solo-lector" for="buscar">Buscar por alimento o comida</label>
+          <input type="search" id="buscar" placeholder="Buscar: pollo, lentejas, wrap…" autocomplete="off">
+        </div>
+        <div class="filtros" role="group" aria-label="Filtro rápido">
+          <button type="button" class="chip" data-act="filtro" data-v="todos">Todos</button>
+          <button type="button" class="chip" data-act="filtro" data-v="proteina">Alto en proteína</button>
+          <button type="button" class="chip" data-act="filtro" data-v="rapidos">Rápidos</button>
+          <button type="button" class="chip" data-act="filtro" data-v="sincocinar">Sin cocinar</button>
+        </div>
+      </div>
+
+      <nav id="dias" class="dias" aria-label="Días del plan"></nav>
+
+      <div id="resultados" hidden></div>
+
+      <div id="dia-vista" class="dia-grid">
+        <div id="comidas"></div>
+        <aside class="lateral" aria-label="Contador del día">
+          <div id="panel" class="tarjeta"></div>
+          <div class="tarjeta">
+            <h3>Extras del día</h3>
+            <p class="ayuda">Suma lo que comiste por fuera del plan. No entra en la lista de mercado.</p>
+            <div id="extras"></div>
+            <form id="form-extra" class="fila-form">
+              <div class="campo crece">
+                <label for="extra-sel">Alimento</label>
+                <select id="extra-sel"></select>
+              </div>
+              <div class="campo angosto">
+                <label for="extra-cant">Porciones</label>
+                <input id="extra-cant" type="number" inputmode="decimal" min="0.25" max="20" step="0.25" value="1" required>
+              </div>
+              <div id="extra-propio" class="propio" hidden>
+                <div class="campo entero"><label for="ex-nombre">Nombre</label><input id="ex-nombre" type="text" maxlength="60"></div>
+                <div class="campo"><label for="ex-kcal">kcal</label><input id="ex-kcal" type="number" inputmode="decimal" min="0" max="5000" step="any"></div>
+                <div class="campo"><label for="ex-p">Proteína g</label><input id="ex-p" type="number" inputmode="decimal" min="0" max="500" step="any"></div>
+                <div class="campo"><label for="ex-g">Grasa g</label><input id="ex-g" type="number" inputmode="decimal" min="0" max="500" step="any"></div>
+                <div class="campo"><label for="ex-c">Carbos g</label><input id="ex-c" type="number" inputmode="decimal" min="0" max="500" step="any"></div>
+                <div class="campo"><label for="ex-f">Fibra g</label><input id="ex-f" type="number" inputmode="decimal" min="0" max="200" step="any"></div>
+              </div>
+              <button type="submit" class="btn">Sumar al día</button>
+            </form>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- RESUMEN -->
+    <section id="v-resumen" class="vista" aria-labelledby="t-resumen" hidden>
+      <h2 id="t-resumen">Resumen de 15 días</h2>
+      <p class="ayuda">Incluye tus intercambios, porciones y extras. Los valores son por persona.</p>
+      <div id="promedio"></div>
+      <div class="dos-col">
+        <div class="tarjeta">
+          <h3>Metas diarias</h3>
+          <p class="ayuda">Ajústalas a tu caso. Se guardan en este navegador.</p>
+          <form id="form-metas" class="metas"></form>
+          <p id="metas-nota" class="ayuda"></p>
+          <button type="button" class="btn secundario" data-act="metas-def">Volver a las metas por defecto</button>
+        </div>
+        <div class="tarjeta">
+          <h3>Promedio por bloque</h3>
+          <div id="prom-bloques" class="tabla-scroll"></div>
+        </div>
+      </div>
+      <div class="tarjeta">
+        <h3>Día por día</h3>
+        <div id="tabla-dias" class="tabla-scroll"></div>
+      </div>
+      <div class="tarjeta">
+        <h3>Copia de tus ajustes</h3>
+        <p class="ayuda">Guarda metas, intercambios, porciones, extras y lista en un archivo, o pásalos a otro celular o computador.</p>
+        <div class="acciones">
+          <button type="button" class="btn secundario" data-act="exp-json">Exportar JSON</button>
+          <button type="button" class="btn secundario" data-act="imp-json">Importar JSON</button>
+          <input type="file" id="archivo-json" accept="application/json,.json" hidden aria-label="Archivo JSON de ajustes">
+          <button type="button" class="btn peligro" data-act="reset-todo">Borrar todos mis ajustes</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- LISTA -->
+    <section id="v-lista" class="vista" aria-labelledby="t-lista" hidden>
+      <h2 id="t-lista">Lista de mercado</h2>
+      <p class="ayuda">Se calcula con las comidas y porciones que tienes en el plan. Las cantidades ya suman cáscara y desperdicio.</p>
+      <div class="tarjeta lista-ajustes">
+        <div class="campo">
+          <span class="etiqueta" id="l-pers">Personas</span>
+          <div class="segmento" role="group" aria-labelledby="l-pers" id="seg-personas"></div>
+        </div>
+        <div class="campo">
+          <span class="etiqueta" id="l-dias">Días cubiertos</span>
+          <div class="segmento" role="group" aria-labelledby="l-dias" id="seg-dias"></div>
+        </div>
+        <label class="interruptor"><input type="checkbox" id="presu-on"> <span>Estimar presupuesto</span></label>
+        <div class="acciones">
+          <button type="button" class="btn" data-act="copiar">Copiar lista</button>
+          <button type="button" class="btn secundario" data-act="exp-txt">Exportar TXT</button>
+          <button type="button" class="btn secundario" data-act="exp-json">Exportar JSON</button>
+        </div>
+      </div>
+      <div id="presupuesto" class="tarjeta presupuesto" hidden>
+        <div class="campo">
+          <label for="presu-tope">Mi presupuesto (COP)</label>
+          <input id="presu-tope" type="number" inputmode="numeric" min="0" step="1000" placeholder="Ej. 400000">
+        </div>
+        <div id="presu-total" class="presu-total" aria-live="polite"></div>
+        <p class="ayuda">Escribe los precios que veas en la tienda. No incluimos precios porque cambian por ciudad, marca y semana.</p>
+      </div>
+      <div id="progreso-lista"></div>
+      <div id="tiendas" class="tiendas"></div>
+      <div class="tarjeta">
+        <h3>Agregar algo a la lista</h3>
+        <form id="form-item" class="fila-form">
+          <div class="campo crece"><label for="it-nombre">Producto</label><input id="it-nombre" type="text" maxlength="80" required placeholder="Ej. jabón de loza"></div>
+          <div class="campo"><label for="it-cant">Cantidad</label><input id="it-cant" type="text" maxlength="30" placeholder="Ej. 1 und"></div>
+          <div class="campo"><label for="it-tienda">Tienda</label><select id="it-tienda"></select></div>
+          <button type="submit" class="btn">Agregar</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- GUÍA -->
+    <section id="v-guia" class="vista guia" aria-labelledby="t-guia" hidden>
+      <h2 id="t-guia">Guía de compras y meal prep</h2>
+
+      <div class="guia-grid">
+        <article class="tarjeta entero">
+          <h3>Reglas de flexibilidad</h3>
+          <ul>
+            <li><strong>Cambia dentro del mismo bloque.</strong> Un almuerzo por otro almuerzo mantiene el día parecido. El botón «Intercambiar» te muestra la diferencia antes de elegir.</li>
+            <li><strong>Protege la proteína primero.</strong> Si falta un ingrediente, reemplaza la proteína por otra y ajusta el resto con lo que tengas.</li>
+            <li><strong>Ten siempre 2 comodines en casa.</strong> Atún, garbanzos en lata, yogur griego y tortillas resuelven un día sin tiempo.</li>
+            <li><strong>Mueve los días.</strong> No tienes que seguir el orden. Come primero lo que se daña antes: hojas, fresas, pescado fresco.</li>
+            <li><strong>Una comida por fuera no daña el plan.</strong> Súmala en «Extras del día» y sigue con la siguiente.</li>
+          </ul>
+        </article>
+
+        <article class="tarjeta">
+          <h3>Equivalencias de proteína</h3>
+          <p>Cada opción aporta cerca de 25 g de proteína:</p>
+          <table>
+            <thead><tr><th scope="col">Alimento</th><th scope="col">Cantidad</th></tr></thead>
+            <tbody>
+              <tr><td>Pechuga de pollo cruda</td><td>110 g</td></tr>
+              <tr><td>Res o cerdo magro crudo</td><td>120 g</td></tr>
+              <tr><td>Filete de tilapia</td><td>125 g</td></tr>
+              <tr><td>Atún en agua drenado</td><td>1 lata</td></tr>
+              <tr><td>Huevos</td><td>4 und</td></tr>
+              <tr><td>Yogur griego natural</td><td>310 g</td></tr>
+              <tr><td>Lentejas secas</td><td>100 g</td></tr>
+            </tbody>
+          </table>
+        </article>
+
+        <article class="tarjeta">
+          <h3>Intercambios de carbohidrato</h3>
+          <p>Cada opción aporta cerca de 35 g de carbohidratos:</p>
+          <table>
+            <thead><tr><th scope="col">Alimento</th><th scope="col">Cantidad</th></tr></thead>
+            <tbody>
+              <tr><td>Arroz crudo</td><td>45 g</td></tr>
+              <tr><td>Pasta cruda</td><td>45 g</td></tr>
+              <tr><td>Papa</td><td>200 g</td></tr>
+              <tr><td>Yuca</td><td>90 g</td></tr>
+              <tr><td>Plátano sin cáscara</td><td>110 g</td></tr>
+              <tr><td>Arepa mediana</td><td>1 und</td></tr>
+              <tr><td>Pan integral</td><td>3 tajadas</td></tr>
+            </tbody>
+          </table>
+        </article>
+
+        <article class="tarjeta">
+          <h3>En D1 y Ara</h3>
+          <ul>
+            <li><strong>Compara por gramo, no por empaque.</strong> Divide el precio entre los gramos y multiplica por 100. La calculadora de abajo lo hace.</li>
+            <li><strong>En atún, mira el peso drenado.</strong> Dos latas del mismo tamaño pueden traer cantidades distintas de pescado.</li>
+            <li><strong>En yogur griego, lee la tabla.</strong> Busca 8 g o más de proteína por 100 g y sin azúcar añadida.</li>
+            <li><strong>En jamón, revisa el primer ingrediente.</strong> Debe ser pavo, pollo o cerdo, no almidón ni agua.</li>
+            <li><strong>El surtido rota.</strong> Si no encuentras algo, muévelo a otra tienda desde el menú de cada producto en la lista.</li>
+          </ul>
+        </article>
+
+        <article class="tarjeta">
+          <h3>En la plaza</h3>
+          <ul>
+            <li><strong>Compra lo que esté en cosecha.</strong> Si hay montañas de un producto y varios puestos lo ofrecen, suele estar más barato y fresco.</li>
+            <li><strong>Pregunta por libra y por kilo.</strong> Una libra en plaza son 500 g. La lista te muestra ambas medidas.</li>
+            <li><strong>Escalona la madurez.</strong> Lleva aguacates, bananos y plátanos en distintos puntos para que no maduren todos el mismo día.</li>
+            <li><strong>Divide la compra fresca en dos.</strong> Hojas, fresas y mora no aguantan 15 días. Usa la opción de 7 días para la primera tanda.</li>
+            <li><strong>Pide la carne porcionada.</strong> Que te la corten en bistec, cubos o molida según el plan.</li>
+          </ul>
+        </article>
+
+        <article class="tarjeta">
+          <h3>En Dollarcity</h3>
+          <ul>
+            <li><strong>Contenedores:</strong> elige los que digan aptos para microondas y congelador, todos del mismo tamaño para que apilen.</li>
+            <li><strong>Medidores:</strong> tazas, cucharas y una báscula sencilla hacen que las porciones se parezcan a las del plan.</li>
+            <li><strong>Congelación:</strong> bolsas resellables, cinta y marcador para poner nombre y fecha.</li>
+            <li><strong>Utensilios que ahorran tiempo:</strong> tabla, rallador, colador y termo para licuados.</li>
+          </ul>
+        </article>
+
+        <article class="tarjeta">
+          <h3>Calculadora de precio por gramo</h3>
+          <form id="form-gramo" class="comparar">
+            <fieldset><legend>Opción A</legend>
+              <div class="campo"><label for="ga-p">Precio COP</label><input id="ga-p" type="number" inputmode="numeric" min="0"></div>
+              <div class="campo"><label for="ga-g">Contenido (g o ml)</label><input id="ga-g" type="number" inputmode="numeric" min="1"></div>
+            </fieldset>
+            <fieldset><legend>Opción B</legend>
+              <div class="campo"><label for="gb-p">Precio COP</label><input id="gb-p" type="number" inputmode="numeric" min="0"></div>
+              <div class="campo"><label for="gb-g">Contenido (g o ml)</label><input id="gb-g" type="number" inputmode="numeric" min="1"></div>
+            </fieldset>
+            <p id="gramo-res" class="resultado" aria-live="polite">Escribe precio y contenido para comparar.</p>
+          </form>
+        </article>
+
+        <article class="tarjeta entero">
+          <h3>Meal prep en dos tandas</h3>
+          <div class="tandas">
+            <div>
+              <h4>Tanda principal, unas 2 horas</h4>
+              <ol>
+                <li>Pon a remojar fríjoles y garbanzos la noche anterior.</li>
+                <li>Cocina las legumbres a presión y congela en porciones.</li>
+                <li>Mientras tanto, cocina arroz para 3 días y una docena de huevos.</li>
+                <li>Cocina pechuga, desmecha la mitad y deja la otra en tiras.</li>
+                <li>Prepara un frasco grande de hogao.</li>
+                <li>Lava y seca hojas y verduras. Guárdalas con una servilleta.</li>
+              </ol>
+            </div>
+            <div>
+              <h4>Repaso a mitad de semana, 45 minutos</h4>
+              <ol>
+                <li>Repón arroz, huevos y verdura picada.</li>
+                <li>Pasa del congelador a la nevera las carnes de los próximos 2 días.</li>
+                <li>Arma los frascos de avena.</li>
+                <li>Congela la fruta que esté muy madura para batidos.</li>
+              </ol>
+            </div>
+            <div>
+              <h4>Cuánto dura en la nevera</h4>
+              <ul>
+                <li>Arroz, pollo, carnes y legumbres cocidas: 3 a 4 días.</li>
+                <li>Pescado cocido: 2 a 3 días. Crudo: máximo 2.</li>
+                <li>Huevos cocidos con cáscara: hasta 7 días.</li>
+                <li>Enfría y guarda la comida antes de 2 horas.</li>
+                <li>Descongela en la nevera, no sobre el mesón.</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <p class="aviso" role="note"><strong>Valores estimados.</strong> Las calorías y los macros son referenciales y cambian según la marca, el corte y la cocción. No reemplazan la asesoría de un profesional en nutrición.</p>
+  </main>
+
+  <dialog id="dlg-cambio" aria-labelledby="dlg-titulo">
+    <div class="dlg-cab">
+      <h2 id="dlg-titulo">Intercambiar</h2>
+      <button type="button" class="btn-icono" data-act="cerrar-dlg" aria-label="Cerrar"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button>
+    </div>
+    <div id="dlg-cuerpo" class="dlg-cuerpo"></div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="data/plan15d.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
