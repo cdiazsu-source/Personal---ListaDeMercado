@@ -8,6 +8,10 @@ HTML, CSS y JavaScript vanilla. Sin frameworks, sin backend y sin dependencias e
 
 - **Plan de 15 días** con desayuno, almuerzo, merienda y cena, buscador, filtros rápidos e intercambio por comodines sin cocinar u otras comidas del mismo bloque.
 - **Contador de calorías, proteína, grasa, carbohidratos y fibra** con porciones de 0,5x a 2x, metas editables, desglose por bloque, extras y promedio de 15 días.
+- **Prioridad a pescado y pollo**: res y cerdo aparecen en una comida cada cuatro días.
+- **Salsas**: 12 recetas, entre ellas bechamel clásica y ligera, con macros por porción y opción de sumar sus ingredientes a la lista.
+- **Reels**: guarda enlaces de Instagram, TikTok, YouTube o Facebook por categoría y con notas.
+- **Mis recetas**: crea recetas propias con foto, ingredientes, pasos y macros opcionales.
 - **Lista de mercado** calculada desde el plan según personas, días y porciones. Se puede marcar, editar, copiar y exportar en TXT.
 - **Presupuesto opcional** en COP con los precios que tú escribas.
 - **Guía de compras y meal prep** con equivalencias y calculadora de precio por gramo.
@@ -20,7 +24,7 @@ HTML, CSS y JavaScript vanilla. Sin frameworks, sin backend y sin dependencias e
 ├── styles.css        Estilos mobile-first y temas
 ├── app.js            Estado, cálculos, render y exportaciones
 ├── data/
-│   └── plan15d.js    Ingredientes, comidas, días, comodines, extras y metas
+│   └── plan15d.js    Ingredientes, comidas, días, comodines, salsas, extras y metas
 └── README.md
 ```
 
@@ -66,11 +70,12 @@ Todo está en `data/plan15d.js`:
 - `INGREDIENTES`: macros por 100 g (o por unidad), tienda y presentación.
 - `PLAN` y `COMODINES`: comidas con sus cantidades y preparación.
 - `DIAS`: qué comidas van en cada día.
+- `SALSAS`: ingredientes por tanda, pasos y porciones.
 - `METAS`: metas por defecto.
 
 ## Privacidad
 
-Los datos se guardan solo en el `localStorage` de tu navegador. No se envía nada a ningún servidor. Si borras los datos del navegador se pierden, así que exporta el JSON si quieres conservarlos.
+Los datos se guardan solo en tu navegador: los ajustes, reels y textos en `localStorage`, y las fotos (reducidas a 1000 px) en IndexedDB. La página no envía tus datos a ningún servidor. Si pulsas «Ver aquí» en un reel, se carga el reproductor de Instagram, TikTok o YouTube, que aplica sus propias políticas. Si borras los datos del navegador se pierden, así que exporta el JSON si quieres conservarlos. Ese archivo incluye las fotos.
 
 ## Aviso
 

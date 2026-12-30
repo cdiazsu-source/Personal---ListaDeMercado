@@ -38,6 +38,8 @@
     molida:         { nombre: 'Carne molida magra', tienda: 'plaza', u: 'g', n: [170, 20.5, 9.5, 0, 0] },
     cerdo:          { nombre: 'Lomo de cerdo', tienda: 'plaza', u: 'g', n: [143, 21, 6, 0, 0] },
 
+    trucha:         { nombre: 'Filete de trucha', tienda: 'plaza', u: 'g', n: [141, 20, 6.2, 0, 0], merma: 1.1 },
+
     // Mercado / Plaza: tubérculos y plátano
     papa:           { nombre: 'Papa pastusa o sabanera', tienda: 'plaza', u: 'g', n: [77, 2, 0.1, 17.5, 2.1], merma: 1.1 },
     papa_criolla:   { nombre: 'Papa criolla', tienda: 'plaza', u: 'g', n: [85, 2.3, 0.1, 19, 2] },
@@ -69,6 +71,7 @@
     pina:           { nombre: 'Piña', tienda: 'plaza', u: 'g', n: [50, 0.5, 0.1, 13, 1.4], merma: 1.9 },
     guayaba:        { nombre: 'Guayaba', tienda: 'plaza', u: 'g', n: [68, 2.6, 1, 14.3, 5.4], merma: 1.1 },
     mora:           { nombre: 'Mora', tienda: 'plaza', u: 'g', n: [43, 1.4, 0.5, 9.6, 5.3] },
+    maracuya:       { nombre: 'Maracuyá (pulpa colada)', tienda: 'plaza', u: 'g', n: [60, 1, 0.3, 13, 1], merma: 2.5 },
     fresa:          { nombre: 'Fresa', tienda: 'plaza', u: 'g', n: [32, 0.7, 0.3, 7.7, 2], merma: 1.1 },
 
     // D1
@@ -86,8 +89,15 @@
     maiz:           { nombre: 'Maíz tierno en lata', tienda: 'd1', u: 'g', n: [86, 3, 1.2, 17, 2.2], pack: [150, 'lata', 'latas', '≈150 g drenados'] },
     mani:           { nombre: 'Maní natural sin sal', tienda: 'd1', u: 'g', n: [590, 25, 49, 19, 8], pack: [200, 'bolsa', 'bolsas', '200 g'] },
     aceite:         { nombre: 'Aceite vegetal', tienda: 'd1', u: 'ml', n: [813, 0, 92, 0, 0], pack: [500, 'botella', 'botellas', '500 ml'] },
+    harina:         { nombre: 'Harina de trigo', tienda: 'd1', u: 'g', n: [364, 10, 1, 76, 2.7], pack: [500, 'bolsa', 'bolsas', '500 g'] },
+    maicena:        { nombre: 'Fécula de maíz', tienda: 'd1', u: 'g', n: [381, 0.3, 0.1, 91, 0.9], pack: [200, 'caja', 'cajas', '200 g'] },
+    mantequilla:    { nombre: 'Mantequilla', tienda: 'd1', u: 'g', n: [717, 0.9, 81, 0.1, 0], pack: [125, 'barra', 'barras', '125 g'] },
+    mostaza:        { nombre: 'Mostaza', tienda: 'd1', u: 'g', n: [66, 4, 4, 5, 3], pack: [200, 'frasco', 'frascos', '200 g'] },
+    miel:           { nombre: 'Miel', tienda: 'd1', u: 'g', n: [304, 0.3, 0, 82, 0.2], pack: [250, 'frasco', 'frascos', '250 g'] },
 
     // Ara
+    champinon:      { nombre: 'Champiñones', tienda: 'ara', u: 'g', n: [22, 3.1, 0.3, 3.3, 1], pack: [250, 'bandeja', 'bandejas', '250 g'] },
+    leche_coco:     { nombre: 'Leche de coco', tienda: 'ara', u: 'ml', n: [180, 1.6, 18, 3, 0], pack: [400, 'lata', 'latas', '400 ml'] },
     pollo:          { nombre: 'Pechuga de pollo sin piel', tienda: 'ara', u: 'g', n: [120, 22.5, 2.6, 0, 0] },
     pollo_asado:    { nombre: 'Pollo asado listo (sin piel ni hueso)', tienda: 'ara', u: 'g', n: [165, 30, 4.5, 0, 0], merma: 1.6 },
     tilapia:        { nombre: 'Filete de tilapia', tienda: 'ara', u: 'g', n: [96, 20, 1.7, 0, 0], pack: [500, 'bolsa', 'bolsas', '500 g'] },
@@ -148,6 +158,10 @@
       { huevo: 3, papa_criolla: 150, queso: 30, pina: 150 },
       'Cocina las papas criollas y los huevos en la misma olla (los huevos 9 minutos). Sirve con queso y piña.',
       'Deja huevos y papas cocidos la noche anterior.'],
+    ['d11', 'desayuno', 'Arepa con pollo desmechado y aguacate', 12, true,
+      { arepa: 1, pollo: 120, tomate: 60, cebolla: 30, aguacate: 40, aceite: 3, guayaba: 120 },
+      'Calienta el pollo ya cocido y desmechado con hogao. Sírvelo sobre la arepa asada con aguacate, y la guayaba aparte.',
+      'Usa una lata de atún en vez de pollo.'],
 
     // Almuerzos
     ['a1', 'almuerzo', 'Pollo a la plancha con arroz, ensalada y aguacate', 25, true,
@@ -210,6 +224,26 @@
       { tilapia: 230, papa_criolla: 220, brocoli: 120, tomate: 60, aceite: 12 },
       'Hornea las papas 15 minutos a 200 °C, agrega el pescado y el brócoli con tomate y aceite, y hornea 15 minutos más.',
       'En sartén tapada también funciona, a fuego medio.'],
+    ['a16', 'almuerzo', 'Lentejas guisadas con pollo y arroz', 40, true,
+      { lenteja: 60, pollo: 120, arroz: 45, zanahoria: 50, tomate: 60, cebolla: 30, aceite: 5 },
+      'Cocina las lentejas con zanahoria. Aparte dora el pollo en cubos con hogao, mezcla todo y deja espesar. Sirve con arroz.',
+      'Cambia el pollo por una lata de atún al final de la cocción.'],
+    ['a17', 'almuerzo', 'Pasta con pollo, brócoli y bechamel', 30, true,
+      { pasta: 70, pollo: 160, brocoli: 100, leche: 120, harina: 8, mantequilla: 8, queso: 10 },
+      'Dora el pollo en tiras y cocina el brócoli con la pasta los últimos 3 minutos. Mezcla con la bechamel (mira la receta en Salsas) y el queso.',
+      'Cambia el pollo por atún o tilapia en trozos.'],
+    ['a18', 'almuerzo', 'Sudado de tilapia con papa y yuca', 35, true,
+      { tilapia: 230, papa: 150, yuca: 80, arroz: 30, tomate: 80, cebolla: 40, pimenton: 40, aceite: 8 },
+      'Haz un hogao con pimentón, agrega papa y yuca con agua y cocina 20 minutos. Pon el pescado encima, tapa y cocina 8 minutos.',
+      'Agrega leche de coco para una versión del Pacífico.'],
+    ['a19', 'almuerzo', 'Fríjoles con pollo a la plancha, arroz y tajadas', 45, true,
+      { frijol: 60, pollo: 130, arroz: 40, platano: 60, aguacate: 40, tomate: 50 },
+      'Remoja los fríjoles desde la noche anterior y cocínalos a presión. Asa el pollo y las tajadas de maduro. Sirve con aguacate.',
+      'Usa pollo del meal prep o pollo asado.'],
+    ['a20', 'almuerzo', 'Trucha a la plancha con puré de papa y brócoli', 30, true,
+      { trucha: 210, papa: 220, brocoli: 150, leche: 50, aceite: 4, limon: 1 },
+      'Sella la trucha 4 minutos por el lado de la piel y 2 por el otro. Haz el puré con la leche y cocina el brócoli al vapor.',
+      'Cambia la trucha por tilapia y agrega un poco más de aceite.'],
 
     // Meriendas
     ['m1', 'merienda', 'Yogur griego con papaya y maní', 3, false,
@@ -289,7 +323,19 @@
     ['c11', 'cena', 'Hamburguesa casera en pan integral', 15, true,
       { molida: 150, pan: 2, queso: 25, lechuga: 40, tomate: 60 },
       'Forma la carne con sal y pimienta, y cocínala 4 minutos por lado. Arma con queso, lechuga y tomate.',
-      'Sírvela en plato, sin pan y con 150 g de papa criolla.']
+      'Sírvela en plato, sin pan y con 150 g de papa criolla.'],
+    ['c12', 'cena', 'Salteado de pollo con verduras y arroz', 20, true,
+      { pollo: 160, brocoli: 100, pimenton: 60, zanahoria: 50, cebolla: 30, arroz: 45, aceite: 8 },
+      'Corta el pollo en tiras y dóralo a fuego alto. Retira, saltea las verduras y une todo con el arroz ya cocido.',
+      'Hazlo con tilapia en cubos, agregándola al final.'],
+    ['c13', 'cena', 'Tacos de pescado con repollo y aguacate', 20, true,
+      { tortilla: 2, tilapia: 180, repollo: 60, tomate: 40, yogur: 40, aguacate: 30, limon: 1, aceite: 5 },
+      'Adoba la tilapia con comino, paprika y limón, séllala y desmenúzala. Sirve en las tortillas con repollo, aguacate y yogur.',
+      'Con atún quedan listos en 5 minutos.'],
+    ['c14', 'cena', 'Trucha con maduro y ensalada de repollo', 25, true,
+      { trucha: 190, platano: 100, repollo: 100, zanahoria: 40, limon: 1, aceite: 3 },
+      'Asa el maduro en tajadas y sella la trucha 4 minutos por el lado de la piel y 2 por el otro. Sirve con repollo y zanahoria con limón.',
+      'Cambia la trucha por tilapia.']
   ];
 
   // Comodines: no necesitan estufa. Sirven para cualquier día del mismo bloque.
@@ -331,7 +377,28 @@
   ];
 
   // Día → [desayuno, almuerzo, merienda, cena]
+  // Pescado y pollo son la base. Res y cerdo aparecen una vez cada cuatro días (2, 6, 10 y 14).
   const DIAS = [
+    ['d1', 'a16', 'm6', 'c1'],
+    ['d2', 'a1', 'm2', 'c5'],
+    ['d3', 'a3', 'm1', 'c3'],
+    ['d5', 'a19', 'm7', 'c4'],
+    ['d8', 'a17', 'm5', 'c2'],
+    ['d6', 'a4', 'm4', 'c6'],
+    ['d7', 'a7', 'm3', 'c13'],
+    ['d4', 'a20', 'm6', 'c12'],
+    ['d2', 'a9', 'm2', 'c10'],
+    ['d10', 'a12', 'm1', 'c9'],
+    ['d11', 'a10', 'm8', 'c2'],
+    ['d3', 'a18', 'm7', 'c3'],
+    ['d8', 'a13', 'm5', 'c8'],
+    ['d6', 'a14', 'm4', 'c14'],
+    ['d1', 'a15', 'm3', 'c12']
+  ];
+
+  // Días de la primera versión: permite actualizar el plan de quien ya lo tenía guardado
+  // sin perder sus intercambios.
+  const DIAS_V1 = [
     ['d1', 'a2', 'm6', 'c1'],
     ['d2', 'a1', 'm2', 'c5'],
     ['d3', 'a3', 'm1', 'c3'],
@@ -347,6 +414,73 @@
     ['d8', 'a13', 'm5', 'c8'],
     ['d6', 'a14', 'm4', 'c4'],
     ['d1', 'a15', 'm3', 'c5']
+  ];
+
+  /*
+   * SALSAS
+   * Las cantidades son por tanda completa. alGusto son básicos que no se calculan.
+   */
+  const SALSAS = [
+    { id: 's_bechamel', nombre: 'Bechamel clásica', min: 12, rinde: 5, porcion: '100 ml',
+      ing: { leche: 500, harina: 30, mantequilla: 30 }, alGusto: 'Sal, pimienta y una pizca de nuez moscada',
+      pasos: ['Derrite la mantequilla a fuego medio-bajo sin que se dore.', 'Agrega la harina y revuelve 2 minutos para quitarle el sabor a crudo.', 'Vierte la leche tibia de a poco, batiendo sin parar.', 'Cocina 6 a 8 minutos hasta que cubra la cuchara. Sazona al final.'],
+      usos: 'Pasta con pollo, lasaña, pescado al horno, brócoli gratinado', guarda: 'Nevera: 3 días, con papel film tocando la superficie',
+      tip: '¿Salió con grumos? Licúala 20 segundos. ¿Muy espesa? Agrega leche. ¿Muy líquida? Cocínala 3 minutos más. Con 60 g de queso se vuelve salsa de queso.' },
+    { id: 's_bechamel_ligera', nombre: 'Bechamel ligera sin mantequilla', min: 8, rinde: 5, porcion: '100 ml',
+      ing: { leche: 500, maicena: 25, queso: 30 }, alGusto: 'Sal, pimienta y nuez moscada',
+      pasos: ['Disuelve la fécula en media taza de leche fría.', 'Calienta el resto de la leche sin que hierva.', 'Agrega la mezcla y bate 4 minutos hasta espesar.', 'Apaga y derrite el queso adentro.'],
+      usos: 'Pollo al horno, pasta, crepes, verduras', guarda: 'Nevera: 3 días. No la congeles, se separa',
+      tip: 'No lleva harina de trigo. Si necesitas evitar el gluten, revisa que el empaque de la fécula lo confirme.' },
+    { id: 's_coco', nombre: 'Salsa de coco para pescado', min: 15, rinde: 5, porcion: '120 ml',
+      ing: { leche_coco: 400, tomate: 150, pimenton: 100, cebolla: 80, aceite: 10 }, alGusto: 'Ajo, cilantro, color y sal',
+      pasos: ['Sofríe cebolla, pimentón y ajo hasta que ablanden.', 'Agrega el tomate y cocina 4 minutos.', 'Vierte la leche de coco y cocina a fuego bajo 8 minutos.', 'Pon el pescado en la salsa los últimos minutos o sírvela por encima.'],
+      usos: 'Tilapia, trucha, camarones, pollo', guarda: 'Nevera: 3 días. Congelador: 2 meses',
+      tip: 'No dejes que hierva fuerte, para que el coco no se corte.' },
+    { id: 's_limon', nombre: 'Salsa de limón y mantequilla', min: 6, rinde: 4, porcion: '2 cucharadas',
+      ing: { mantequilla: 40, limon: 3, maicena: 3 }, alGusto: 'Ajo, perejil, sal, pimienta y media taza de caldo o agua',
+      pasos: ['Dora el ajo 30 segundos en un poco de la mantequilla.', 'Agrega el caldo con la fécula ya disuelta y el jugo de limón.', 'Cuando espese, apaga y mezcla el resto de la mantequilla fría.', 'Termina con perejil picado.'],
+      usos: 'Trucha, tilapia, pechuga a la plancha', guarda: 'Mejor recién hecha',
+      tip: 'Hazla en la misma sartén del pescado o el pollo para aprovechar los jugos.' },
+    { id: 's_champinon', nombre: 'Salsa de champiñones', min: 15, rinde: 4, porcion: '120 ml',
+      ing: { champinon: 250, leche: 250, maicena: 12, cebolla: 60, aceite: 10 }, alGusto: 'Ajo, tomillo, sal y pimienta',
+      pasos: ['Dora los champiñones a fuego alto sin revolver mucho.', 'Agrega cebolla y ajo y cocina 3 minutos.', 'Vierte la leche con la fécula disuelta.', 'Revuelve hasta que espese, unos 4 minutos.'],
+      usos: 'Pechuga a la plancha, pasta, papa cocida', guarda: 'Nevera: 3 días',
+      tip: 'Pon la sal al final: si salas antes, los champiñones sueltan agua y no doran.' },
+    { id: 's_maracuya', nombre: 'Salsa de maracuyá', min: 10, rinde: 4, porcion: '3 cucharadas',
+      ing: { maracuya: 150, miel: 25, maicena: 5 }, alGusto: 'Una pizca de sal y ají si te gusta',
+      pasos: ['Licúa la pulpa apenas unos segundos y cuélala.', 'Caliéntala con la miel 5 minutos.', 'Agrega la fécula disuelta en agua fría y revuelve hasta que brille.'],
+      usos: 'Tilapia, trucha, pollo, ensaladas', guarda: 'Nevera: 5 días',
+      tip: 'Si licúas mucho, las semillas se parten y amargan la salsa.' },
+    { id: 's_hogao', nombre: 'Hogao', min: 20, rinde: 6, porcion: '3 cucharadas',
+      ing: { tomate: 400, cebolla_larga: 150, aceite: 20 }, alGusto: 'Ajo, comino, color y sal',
+      pasos: ['Sofríe la cebolla larga picada 4 minutos a fuego bajo.', 'Agrega el tomate picado o rallado y las especias.', 'Cocina 15 minutos, revolviendo, hasta que espese.'],
+      usos: 'Pollo sudado, lentejas, huevos, arepas', guarda: 'Nevera: 4 días. Congelador: 3 meses',
+      tip: 'Congélalo en cubetas de hielo para tener porciones listas.' },
+    { id: 's_tomate', nombre: 'Salsa de tomate casera', min: 30, rinde: 6, porcion: '120 ml',
+      ing: { tomate: 800, cebolla: 80, zanahoria: 60, aceite: 15 }, alGusto: 'Ajo, orégano, laurel y sal',
+      pasos: ['Sofríe cebolla, zanahoria rallada y ajo 5 minutos.', 'Agrega el tomate licuado y el laurel.', 'Cocina a fuego bajo 20 minutos.', 'Retira el laurel y licúa si la quieres lisa.'],
+      usos: 'Pasta, albóndigas de pollo, pescado al horno', guarda: 'Nevera: 4 días. Congelador: 3 meses',
+      tip: 'La zanahoria baja la acidez, no necesitas azúcar.' },
+    { id: 's_yogur', nombre: 'Salsa de yogur, pepino y ajo', min: 5, rinde: 5, porcion: '4 cucharadas',
+      ing: { yogur: 200, pepino: 80, limon: 1 }, alGusto: 'Ajo, cilantro o eneldo, sal y pimienta',
+      pasos: ['Ralla el pepino y exprímelo para sacarle el agua.', 'Mézclalo con el yogur, el limón, el ajo y las hierbas.', 'Déjala 10 minutos en la nevera antes de servir.'],
+      usos: 'Wraps, tacos de pescado, papa criolla, garbanzos', guarda: 'Nevera: 3 días',
+      tip: 'Reemplaza la mayonesa y suma proteína.' },
+    { id: 's_aguacate', nombre: 'Ají de aguacate', min: 8, rinde: 6, porcion: '4 cucharadas',
+      ing: { aguacate: 200, tomate: 60, cebolla_larga: 30, limon: 2, huevo: 1 }, alGusto: 'Cilantro, ají y sal',
+      pasos: ['Pica muy fino tomate, cebolla, cilantro, ají y el huevo ya cocido.', 'Machaca el aguacate con el limón y la sal.', 'Mezcla y agrega un chorrito de agua si la quieres más suelta.'],
+      usos: 'Arepas, pollo asado, tacos, papa', guarda: 'Nevera: 1 día, bien tapado',
+      tip: 'El limón frena la oxidación. Pon el papel film pegado a la salsa.' },
+    { id: 's_chimichurri', nombre: 'Chimichurri', min: 8, rinde: 8, porcion: '1 cucharada',
+      ing: { aceite: 80, limon: 1 }, alGusto: 'Un atado de perejil, 3 dientes de ajo, orégano, 2 cucharadas de vinagre, sal y ají seco',
+      pasos: ['Pica el perejil y el ajo muy finos.', 'Mezcla con orégano, vinagre, limón y sal.', 'Agrega el aceite y deja reposar 20 minutos.'],
+      usos: 'Pollo a la plancha, pescado, verduras asadas', guarda: 'Nevera: 3 días. Congelador: 2 meses',
+      tip: 'Es casi todo aceite: mide la cucharada si estás contando calorías.' },
+    { id: 's_mostaza', nombre: 'Salsa de mostaza y miel', min: 3, rinde: 4, porcion: '3 cucharadas',
+      ing: { yogur: 100, mostaza: 40, miel: 20, limon: 1 }, alGusto: 'Sal y pimienta',
+      pasos: ['Mezcla todo con un tenedor hasta que quede cremosa.', 'Prueba y ajusta con más limón o miel.'],
+      usos: 'Pollo, ensaladas, sándwiches, wraps', guarda: 'Nevera: 4 días',
+      tip: 'También sirve para adobar el pollo desde la noche anterior.' }
   ];
 
   // Extras frecuentes fuera del plan (una porción cada uno)
@@ -398,6 +532,10 @@
 
   function r1(x) { return Math.round(x * 10) / 10; }
 
+  function porBloque(fila) {
+    return { desayuno: fila[0], almuerzo: fila[1], merienda: fila[2], cena: fila[3] };
+  }
+
   const COMIDAS = {};
   function registrar(filas, comodin) {
     filas.forEach(function (f) {
@@ -408,7 +546,9 @@
         ingredientes: f[5], prep: f[6], cambio: f[7], comodin: comodin,
         nutri: nutri, // { kcal, p, g, c, f } por porción 1x
         altaProteina: nutri.p >= bloque.altaProteina,
-        rapida: f[3] <= 15
+        rapida: f[3] <= 15,
+        carneRoja: ['res', 'molida', 'cerdo'].some(function (x) { return x in f[5]; }),
+        pescadoPollo: ['pollo', 'pollo_asado', 'tilapia', 'trucha', 'atun', 'sardina'].some(function (x) { return x in f[5]; })
       };
     });
   }
@@ -420,8 +560,13 @@
     BLOQUES: BLOQUES,
     INGREDIENTES: INGREDIENTES,
     COMIDAS: COMIDAS,
-    DIAS: DIAS.map(function (fila) {
-      return { desayuno: fila[0], almuerzo: fila[1], merienda: fila[2], cena: fila[3] };
+    VERSION_PLAN: 2,
+    DIAS: DIAS.map(porBloque),
+    DIAS_V1: DIAS_V1.map(porBloque),
+    SALSAS: SALSAS.map(function (s) {
+      const t = sumarNutrientes(s.ing); // macros por porción
+      const nutri = { kcal: Math.round(t.kcal / s.rinde), p: r1(t.p / s.rinde), g: r1(t.g / s.rinde), c: r1(t.c / s.rinde), f: r1(t.f / s.rinde) };
+      return Object.assign({ nutri: nutri }, s);
     }),
     EXTRAS: EXTRAS.map(function (e) {
       return { id: e.id, nombre: e.nombre, nutri: { kcal: e.n[0], p: e.n[1], g: e.n[2], c: e.n[3], f: e.n[4] } };

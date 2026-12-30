@@ -26,6 +26,8 @@
       <symbol id="i-plan" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
       <symbol id="i-resumen" viewBox="0 0 24 24"><path d="M4 20h16M7 16v-5M12 16V6M17 16v-8"/></symbol>
       <symbol id="i-lista" viewBox="0 0 24 24"><path d="M4 9h16l-1.6 10a1.5 1.5 0 0 1-1.5 1.3H7.100a1.500 1.500 0 0 1-1.500-1.300zM8.500 9l3-5.500M15.500 9l-3-5.500"/></symbol>
+      <symbol id="i-recetas" viewBox="0 0 24 24"><path d="M7 13.500a4 4 0 1 1 1.200-7.800 4 4 0 0 1 7.600 0A4 4 0 1 1 17 13.500V20H7zM7 16.800h10"/></symbol>
+      <symbol id="i-foto" viewBox="0 0 24 24"><path d="M4 7.500h3.500L9 5h6l1.500 2.500H20V19H4z"/><circle cx="12" cy="13" r="3.500"/></symbol>
       <symbol id="i-guia" viewBox="0 0 24 24"><path d="M12 6.500C10 5 7 4.500 3.500 4.500v14c3.500 0 6.500.5 8.500 2 2-1.500 5-2 8.500-2v-14C17 4.500 14 5 12 6.500zM12 6.500v14"/></symbol>
       <symbol id="i-luna" viewBox="0 0 24 24"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z"/></symbol>
       <symbol id="i-sol" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.500v2.500M12 19v2.500M2.500 12H5M19 12h2.500M5.300 5.300L7 7M17 17l1.700 1.700M5.300 18.700L7 17M17 7l1.700-1.700"/></symbol>
@@ -47,6 +49,7 @@
       <nav class="nav" aria-label="Secciones">
         <a href="#plan" data-vista="plan"><svg class="ico" aria-hidden="true"><use href="#i-plan"/></svg><span>Plan</span></a>
         <a href="#resumen" data-vista="resumen"><svg class="ico" aria-hidden="true"><use href="#i-resumen"/></svg><span>Resumen</span></a>
+        <a href="#salsas" data-vista="recetas" id="nav-recetas"><svg class="ico" aria-hidden="true"><use href="#i-recetas"/></svg><span>Recetas</span></a>
         <a href="#lista" data-vista="lista"><svg class="ico" aria-hidden="true"><use href="#i-lista"/></svg><span>Lista</span></a>
         <a href="#guia" data-vista="guia"><svg class="ico" aria-hidden="true"><use href="#i-guia"/></svg><span>Guía</span></a>
       </nav>
@@ -71,6 +74,7 @@
         <div class="filtros" role="group" aria-label="Filtro rápido">
           <button type="button" class="chip" data-act="filtro" data-v="todos">Todos</button>
           <button type="button" class="chip" data-act="filtro" data-v="proteina">Alto en proteína</button>
+          <button type="button" class="chip" data-act="filtro" data-v="pescadopollo">Pescado y pollo</button>
           <button type="button" class="chip" data-act="filtro" data-v="rapidos">Rápidos</button>
           <button type="button" class="chip" data-act="filtro" data-v="sincocinar">Sin cocinar</button>
         </div>
@@ -136,13 +140,53 @@
       </div>
       <div class="tarjeta">
         <h3>Copia de tus ajustes</h3>
-        <p class="ayuda">Guarda metas, intercambios, porciones, extras y lista en un archivo, o pásalos a otro celular o computador.</p>
+        <p class="ayuda">Guarda metas, intercambios, porciones, extras, lista, reels y recetas con foto en un archivo, o pásalos a otro celular o computador.</p>
         <div class="acciones">
           <button type="button" class="btn secundario" data-act="exp-json">Exportar JSON</button>
           <button type="button" class="btn secundario" data-act="imp-json">Importar JSON</button>
           <input type="file" id="archivo-json" accept="application/json,.json" hidden aria-label="Archivo JSON de ajustes">
           <button type="button" class="btn peligro" data-act="reset-todo">Borrar todos mis ajustes</button>
         </div>
+      </div>
+    </section>
+
+    <!-- RECETAS -->
+    <section id="v-recetas" class="vista" aria-labelledby="t-recetas" hidden>
+      <h2 id="t-recetas">Recetas</h2>
+      <nav class="subnav" aria-label="Tipos de receta">
+        <a href="#salsas" data-sub="salsas">Salsas</a>
+        <a href="#reels" data-sub="reels">Reels</a>
+        <a href="#misrecetas" data-sub="misrecetas">Mis recetas</a>
+      </nav>
+
+      <div id="s-salsas" class="sub">
+        <p class="ayuda">Los macros son por porción. Al agregar una salsa a la lista se suman los ingredientes de una tanda completa.</p>
+        <div id="salsas" class="dos-col"></div>
+      </div>
+
+      <div id="s-reels" class="sub" hidden>
+        <div class="tarjeta">
+          <h3>Guardar un reel</h3>
+          <p class="ayuda">Copia el enlace desde Instagram, TikTok, YouTube o Facebook y pégalo aquí. Se guarda el enlace, no el video.</p>
+          <form id="form-reel" class="fila-form" novalidate>
+            <div class="campo entero"><label for="re-url">Enlace</label><input id="re-url" type="text" inputmode="url" maxlength="2000" autocomplete="off" placeholder="https://www.instagram.com/reel/…"></div>
+            <div class="campo crece"><label for="re-nombre">Nombre de la receta</label><input id="re-nombre" type="text" maxlength="100" placeholder="Ej. pollo al limón en airfryer"></div>
+            <div class="campo"><label for="re-cat">Categoría</label><select id="re-cat"></select></div>
+            <div class="campo entero"><label for="re-nota">Nota (opcional)</label><input id="re-nota" type="text" maxlength="300" placeholder="Ej. cambiar la crema por yogur"></div>
+            <p id="re-error" class="error" role="alert"></p>
+            <button type="submit" class="btn">Guardar reel</button>
+          </form>
+        </div>
+        <div id="reels-filtro" class="filtros" role="group" aria-label="Filtrar reels por categoría"></div>
+        <div id="reels" class="dos-col"></div>
+      </div>
+
+      <div id="s-misrecetas" class="sub" hidden>
+        <div class="dia-cab-fila">
+          <p class="ayuda">Tus recetas y fotos se guardan solo en este navegador. Exporta el JSON en Resumen para tener una copia.</p>
+          <button type="button" class="btn" data-act="receta-nueva">Crear receta</button>
+        </div>
+        <div id="misrecetas" class="dos-col"></div>
       </div>
     </section>
 
@@ -196,6 +240,7 @@
           <h3>Reglas de flexibilidad</h3>
           <ul>
             <li><strong>Cambia dentro del mismo bloque.</strong> Un almuerzo por otro almuerzo mantiene el día parecido. El botón «Intercambiar» te muestra la diferencia antes de elegir.</li>
+            <li><strong>Pescado y pollo de base.</strong> El plan los usa a diario y deja la res y el cerdo para una comida cada cuatro días.</li>
             <li><strong>Protege la proteína primero.</strong> Si falta un ingrediente, reemplaza la proteína por otra y ajusta el resto con lo que tengas.</li>
             <li><strong>Ten siempre 2 comodines en casa.</strong> Atún, garbanzos en lata, yogur griego y tortillas resuelven un día sin tiempo.</li>
             <li><strong>Mueve los días.</strong> No tienes que seguir el orden. Come primero lo que se daña antes: hojas, fresas, pescado fresco.</li>
@@ -331,6 +376,36 @@
       <button type="button" class="btn-icono" data-act="cerrar-dlg" aria-label="Cerrar"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button>
     </div>
     <div id="dlg-cuerpo" class="dlg-cuerpo"></div>
+  </dialog>
+
+  <dialog id="dlg-receta" aria-labelledby="dlg-receta-titulo">
+    <div class="dlg-cab">
+      <h2 id="dlg-receta-titulo">Crear receta</h2>
+      <button type="button" class="btn-icono" data-act="cerrar-receta" aria-label="Cerrar"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button>
+    </div>
+    <form id="form-receta" class="dlg-cuerpo" novalidate>
+      <div class="foto-campo">
+        <div id="rc-previa" class="foto-previa"></div>
+        <div class="acciones">
+          <button type="button" class="btn secundario con-ico" data-act="foto-elegir"><svg class="ico" aria-hidden="true"><use href="#i-foto"/></svg><span id="rc-foto-txt">Agregar foto</span></button>
+          <button type="button" class="btn-texto" data-act="foto-quitar" id="rc-foto-quitar" hidden>Quitar foto</button>
+          <input type="file" id="rc-foto" accept="image/*" hidden aria-label="Foto de la receta">
+        </div>
+      </div>
+      <div class="campo"><label for="rc-nombre">Nombre</label><input id="rc-nombre" type="text" maxlength="100"></div>
+      <div class="rejilla">
+        <div class="campo"><label for="rc-cat">Categoría</label><select id="rc-cat"></select></div>
+        <div class="campo"><label for="rc-min">Minutos</label><input id="rc-min" type="number" inputmode="numeric" min="0" max="1440"></div>
+        <div class="campo"><label for="rc-porc">Porciones</label><input id="rc-porc" type="number" inputmode="decimal" min="0" max="100" step="any"></div>
+      </div>
+      <div class="campo"><label for="rc-ing">Ingredientes, uno por línea</label><textarea id="rc-ing" rows="5" maxlength="4000" placeholder="200 g de tilapia&#10;1 limón"></textarea></div>
+      <div class="campo"><label for="rc-prep">Preparación</label><textarea id="rc-prep" rows="5" maxlength="8000"></textarea></div>
+      <div class="campo"><label for="rc-enlace">Enlace del reel o de la receta original (opcional)</label><input id="rc-enlace" type="text" inputmode="url" maxlength="2000" autocomplete="off"></div>
+      <h3>Macros por porción (opcional)</h3>
+      <div class="rejilla" id="rc-macros"></div>
+      <p id="rc-error" class="error" role="alert"></p>
+      <button type="submit" class="btn">Guardar receta</button>
+    </form>
   </dialog>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
