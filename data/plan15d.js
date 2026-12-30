@@ -60,7 +60,6 @@
     pepino:         { nombre: 'Pepino cohombro', tienda: 'plaza', u: 'g', n: [15, 0.7, 0.1, 3.6, 0.5], merma: 1.1 },
     pimenton:       { nombre: 'Pimentón', tienda: 'plaza', u: 'g', n: [31, 1, 0.3, 6, 2.1], merma: 1.2 },
     repollo:        { nombre: 'Repollo', tienda: 'plaza', u: 'g', n: [25, 1.3, 0.1, 5.8, 2.5], merma: 1.2 },
-    ahuyama:        { nombre: 'Ahuyama', tienda: 'plaza', u: 'g', n: [26, 1, 0.1, 6.5, 1.1], merma: 1.35 },
 
     // Mercado / Plaza: frutas
     aguacate:       { nombre: 'Aguacate', tienda: 'plaza', u: 'g', n: [160, 2, 14.7, 8.5, 6.7], merma: 1.5 },
@@ -78,7 +77,6 @@
     // D1
     huevo:          { nombre: 'Huevos', tienda: 'd1', u: 'und', n: [72, 6.3, 4.8, 0.4, 0], pack: [30, 'cubeta', 'cubetas', 'x 30 und'], packChico: [12, 'docena', 'docenas'] },
     atun:           { nombre: 'Atún en agua', tienda: 'd1', u: 'g', n: [116, 25, 1, 0, 0], pack: [105, 'lata', 'latas', '≈105 g drenados'] },
-    sardina:        { nombre: 'Sardinas en salsa de tomate', tienda: 'd1', u: 'g', n: [160, 17, 9, 1.5, 0.3], pack: [155, 'lata', 'latas', '155 g'] },
     leche:          { nombre: 'Leche semidescremada', tienda: 'd1', u: 'ml', n: [47, 3.2, 1.8, 4.8, 0], pack: [1000, 'bolsa', 'bolsas', '1 L'] },
     queso:          { nombre: 'Queso campesino', tienda: 'd1', u: 'g', n: [265, 17, 21, 3, 0], pack: [400, 'bloque', 'bloques', '400 g'] },
     arroz:          { nombre: 'Arroz', tienda: 'd1', u: 'g', n: [360, 7, 0.7, 79, 1.3], pack: [500, 'bolsa', 'bolsas', '500 g'] },
@@ -289,10 +287,10 @@
       { huevo: 3, queso: 40, pimenton: 50, espinaca: 50, arepa: 1, aceite: 5 },
       'Saltea pimentón y espinaca, agrega los huevos y el queso, y tapa hasta que cuaje. Sirve con la arepa.',
       'Usa las verduras que te hayan quedado de la semana.'],
-    ['c3', 'cena', 'Crema de ahuyama con pollo desmechado', 30, true,
-      { ahuyama: 300, papa: 100, pollo: 150, leche: 100, cebolla: 30, queso: 20 },
-      'Cocina ahuyama, papa, cebolla y pollo. Retira y desmecha el pollo, licúa el resto con la leche y sirve con el queso.',
-      'Cambia la ahuyama por zanahoria o espinaca.'],
+    ['c3', 'cena', 'Crema de zanahoria con pollo desmechado', 30, true,
+      { zanahoria: 220, papa: 100, pollo: 150, leche: 100, cebolla: 30, queso: 20 },
+      'Cocina zanahoria, papa, cebolla y pollo. Retira y desmecha el pollo, licúa el resto con la leche y sirve con el queso.',
+      'Cambia la zanahoria por espinaca o brócoli.'],
     ['c4', 'cena', 'Ensalada tibia de atún, papa, huevo y habichuela', 25, true,
       { atun: 105, huevo: 1, papa: 180, habichuela: 80, tomate: 60, aceite: 10 },
       'Cocina papa, huevo y habichuela en la misma olla. Mezcla con atún, tomate, aceite, limón y sal.',
@@ -309,10 +307,10 @@
       { tortilla: 2, molida: 120, tomate: 60, lechuga: 40, aguacate: 30 },
       'Dora la carne con comino y ajo. Sirve en las tortillas calientes con tomate, lechuga y aguacate.',
       'Cambia la mitad de la carne por fríjoles.'],
-    ['c8', 'cena', 'Arepa con sardinas y ensalada fresca', 10, true,
-      { arepa: 1, sardina: 155, tomate: 80, cebolla: 20, pepino: 80, limon: 1 },
-      'Asa la arepa y cúbrela con las sardinas en su salsa. Acompaña con la ensalada con limón.',
-      'Cambia las sardinas por atún.'],
+    ['c8', 'cena', 'Arepa con huevos, jamón y ensalada fresca', 12, true,
+      { arepa: 1, huevo: 3, jamon: 80, tomate: 80, cebolla: 20, pepino: 80, aceite: 5 },
+      'Revuelve los huevos con el jamón picado y sírvelos sobre la arepa asada. Acompaña con la ensalada con limón.',
+      'Cambia el jamón por pollo desmechado o una lata de atún.'],
     ['c9', 'cena', 'Cerdo asado con maduro y ensalada de repollo', 25, true,
       { cerdo: 170, platano: 100, repollo: 100, zanahoria: 40, limon: 1, aceite: 5 },
       'Asa el cerdo en medallones y el maduro en la misma sartén. Sirve con repollo y zanahoria con limón.',
@@ -369,9 +367,9 @@
     ['kc1', 'cena', 'Sándwich de atún con aguacate', 8, false,
       { pan: 3, atun: 105, tomate: 60, lechuga: 40, aguacate: 40, yogur: 30 },
       'Mezcla el atún con el yogur y arma el sándwich con la verdura.', 'Hazlo con pollo asado.'],
-    ['kc2', 'cena', 'Ensalada de sardinas y garbanzos', 8, false,
-      { sardina: 155, garbanzo_lata: 120, tomate: 80, pepino: 100 },
-      'Enjuaga los garbanzos y mézclalos con la verdura picada y las sardinas.', 'Cambia las sardinas por atún.'],
+    ['kc2', 'cena', 'Ensalada de pollo asado y garbanzos', 8, false,
+      { pollo_asado: 120, garbanzo_lata: 120, tomate: 80, pepino: 100, aceite: 5 },
+      'Enjuaga los garbanzos y mézclalos con la verdura picada, el pollo desmechado y limón.', 'Cambia el pollo por atún.'],
     ['kc3', 'cena', 'Wraps de pollo asado con repollo', 8, false,
       { tortilla: 2, pollo_asado: 120, repollo: 60, zanahoria: 30, yogur: 40 },
       'Mezcla repollo, zanahoria y yogur. Rellena las tortillas con el pollo desmechado.', 'Úsalo con lo que sobró del almuerzo.']
@@ -608,7 +606,7 @@
         altaProteina: nutri.p >= bloque.altaProteina,
         rapida: f[3] <= 15,
         carneRoja: ['res', 'molida', 'cerdo'].some(function (x) { return x in f[5]; }),
-        pescadoPollo: ['pollo', 'pollo_asado', 'tilapia', 'trucha', 'atun', 'sardina'].some(function (x) { return x in f[5]; })
+        pescadoPollo: ['pollo', 'pollo_asado', 'tilapia', 'trucha', 'atun'].some(function (x) { return x in f[5]; })
       };
     });
   }
