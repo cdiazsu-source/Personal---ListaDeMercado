@@ -483,6 +483,62 @@
       tip: 'También sirve para adobar el pollo desde la noche anterior.' }
   ];
 
+  /*
+   * RECETAS DE POLLO
+   * Cantidades por porción. También quedan disponibles al intercambiar comidas del plan.
+   * [id, bloque, nombre, minutos, ingredientes, al gusto, pasos, consejo]
+   */
+  const POLLO = [
+    ['p1', 'almuerzo', 'Pollo al curry con leche de coco y arroz', 30,
+      { pollo: 170, leche_coco: 80, arroz: 55, cebolla: 40, pimenton: 50, zanahoria: 40, aceite: 4 }, 'Curry en polvo, ajo, jengibre, cilantro y sal',
+      ['Pon a cocinar el arroz.', 'Dora el pollo en cubos 5 minutos y resérvalo.', 'Sofríe cebolla, pimentón, zanahoria y ajo. Agrega el curry y tuéstalo 1 minuto.', 'Vierte la leche de coco con un chorro de agua, regresa el pollo y cocina 10 minutos a fuego bajo.'],
+      'Queda mejor al día siguiente. Haz doble tanda.'],
+    ['p2', 'almuerzo', 'Pollo en salsa de champiñones con papa', 30,
+      { pollo: 180, champinon: 80, leche: 100, maicena: 4, papa: 200, cebolla: 30, aceite: 6 }, 'Ajo, tomillo, sal y pimienta',
+      ['Cocina la papa en trozos hasta que esté blanda.', 'Sella la pechuga 5 minutos por lado y resérvala.', 'En la misma sartén dora los champiñones con cebolla y ajo.', 'Agrega la leche con la fécula disuelta, regresa el pollo y cocina 5 minutos hasta espesar.'],
+      'Usa arroz en vez de papa si ya tienes cocido.'],
+    ['p3', 'almuerzo', 'Pollo al horno con limón, ajo y papa criolla', 40,
+      { pollo: 180, papa_criolla: 220, habichuela: 100, limon: 1, aceite: 10 }, 'Ajo, romero o tomillo, paprika, sal y pimienta',
+      ['Precalienta el horno a 200 °C. Adoba el pollo con limón, ajo y especias.', 'Hornea las papas criollas con la mitad del aceite 15 minutos.', 'Agrega el pollo y las habichuelas con el resto del aceite.', 'Hornea 18 a 22 minutos más y deja reposar 5 antes de cortar.'],
+      'En airfryer, el pollo tarda unos 15 minutos a 190 °C.'],
+    ['p4', 'almuerzo', 'Pollo a la mostaza y miel con arroz y brócoli', 25,
+      { pollo: 180, mostaza: 15, miel: 12, arroz: 60, brocoli: 130, aceite: 6 }, 'Ajo, sal y pimienta',
+      ['Mezcla mostaza, miel, ajo y dos cucharadas de agua.', 'Dora el pollo en tiras 6 minutos a fuego medio-alto.', 'Baja el fuego, agrega la salsa y cocina 3 minutos hasta que brille.', 'Sirve con arroz y brócoli al vapor.'],
+      'Agrega la salsa al final: la miel se quema rápido.'],
+    ['p5', 'almuerzo', 'Pechuga apanada en avena con papa y ensalada', 35,
+      { pollo: 170, huevo: 0.5, avena: 35, papa: 150, repollo: 100, zanahoria: 40, limon: 1, aceite: 8 }, 'Ajo en polvo, paprika, sal y pimienta',
+      ['Tritura un poco la avena y mézclala con las especias.', 'Pasa la pechuga delgada por huevo batido y luego por la avena.', 'Rocía con el aceite y hornea 20 minutos a 200 °C, dándole la vuelta a la mitad.', 'Sirve con papa cocida y ensalada de repollo, zanahoria y limón.'],
+      'Congela pechugas ya apanadas, separadas con papel.'],
+    ['p6', 'almuerzo', 'Pastel de papa y pollo con bechamel', 50,
+      { pollo: 170, papa: 220, leche: 120, harina: 8, mantequilla: 8, queso: 15, cebolla: 30 }, 'Ajo, nuez moscada, sal y pimienta',
+      ['Cocina y desmecha el pollo. Cocina la papa en rodajas 8 minutos.', 'Prepara la bechamel con mantequilla, harina y leche (mira Salsas).', 'Sofríe la cebolla y mézclala con el pollo y media bechamel.', 'Arma capas de papa y pollo, cubre con el resto y el queso, y hornea 20 minutos a 200 °C.'],
+      'Buena opción para usar pollo que sobró.'],
+    ['p7', 'almuerzo', 'Albóndigas de pollo en salsa de tomate con pasta', 35,
+      { pollo: 170, avena: 15, tomate: 150, cebolla: 30, pasta: 60, aceite: 6 }, 'Ajo, orégano, sal y pimienta',
+      ['Muele o pica muy fino el pollo. Mézclalo con la avena y el adobo.', 'Forma albóndigas con las manos húmedas y dóralas.', 'Licúa el tomate con cebolla y ajo, viértelo encima y cocina 15 minutos tapado.', 'Sirve sobre la pasta.'],
+      'Pide en la carnicería que te muelan la pechuga.'],
+    ['p8', 'almuerzo', 'Sancocho de pollo', 55,
+      { pollo: 180, papa: 120, yuca: 80, platano: 60, maiz: 40, cebolla_larga: 20, aguacate: 30 }, 'Ajo, cilantro, comino y sal',
+      ['Pon el pollo con cebolla larga, ajo y agua. Agrega el plátano verde en trozos.', 'A los 15 minutos suma la yuca.', 'A los 25 minutos agrega papa y maíz, y cocina 20 minutos más.', 'Termina con cilantro y sirve con aguacate.'],
+      'Con muslo o pernil queda con más sabor, pero también con más grasa.'],
+    ['p9', 'cena', 'Fajitas de pollo con pimentón y cebolla', 20,
+      { pollo: 160, tortilla: 2, pimenton: 80, cebolla: 50, aguacate: 30, limon: 1, aceite: 5 }, 'Comino, paprika, ajo, cilantro y sal',
+      ['Adoba el pollo en tiras con limón y especias.', 'Dóralo a fuego alto 5 minutos y resérvalo.', 'Saltea pimentón y cebolla 4 minutos, que queden firmes.', 'Une todo y sirve en las tortillas calientes con aguacate.'],
+      'Sin tortillas, sírvelo sobre arroz.'],
+    ['p10', 'cena', 'Arroz salteado con pollo y huevo', 15,
+      { pollo: 140, arroz: 50, huevo: 1, zanahoria: 40, arveja: 40, cebolla_larga: 20, aceite: 5 }, 'Salsa de soya, ajo y jengibre',
+      ['Usa arroz ya cocido y frío.', 'Dora el pollo en cubos pequeños y resérvalo.', 'Saltea las verduras, hazlas a un lado y revuelve el huevo.', 'Agrega arroz, pollo y un chorrito de soya, y saltea 3 minutos a fuego alto.'],
+      'El arroz del día anterior queda más suelto.'],
+    ['p11', 'cena', 'Hamburguesa de pollo en pan integral', 20,
+      { pollo: 160, avena: 15, pan: 2, lechuga: 40, tomate: 60, yogur: 30, aceite: 5 }, 'Ajo, cebolla en polvo, sal y pimienta',
+      ['Muele el pollo y mézclalo con la avena y el adobo.', 'Forma la hamburguesa y enfríala 10 minutos si está muy blanda.', 'Cocínala 5 minutos por lado a fuego medio.', 'Arma con lechuga, tomate y yogur con limón.'],
+      'Haz varias y congélalas crudas, separadas con papel.'],
+    ['p12', 'cena', 'Ensalada César ligera con pollo', 20,
+      { pollo: 170, lechuga: 120, pan: 1, yogur: 50, queso: 20, mostaza: 5, limon: 1, aceite: 6 }, 'Ajo, sal y pimienta',
+      ['Cocina la pechuga a la plancha, déjala reposar y córtala.', 'Tuesta el pan en cubos.', 'Mezcla yogur, mostaza, limón, ajo y aceite para el aderezo.', 'Une lechuga y aderezo, y termina con pollo, pan y queso.'],
+      'Con pollo ya cocido la tienes en 5 minutos.']
+  ];
+
   // Extras frecuentes fuera del plan (una porción cada uno)
   const EXTRAS = [
     { id: 'cafe_leche', nombre: 'Café con leche (200 ml, 1 cdta de azúcar)', n: [87, 4.8, 2.7, 11.5, 0] },
@@ -554,6 +610,7 @@
   }
   registrar(PLAN, false);
   registrar(COMODINES, true);
+  registrar(POLLO.map(function (r) { return [r[0], r[1], r[2], r[3], true, r[4], r[6].join(' '), r[7]]; }), false);
 
   window.PLAN15D = {
     TIENDAS: TIENDAS,
@@ -563,6 +620,7 @@
     VERSION_PLAN: 2,
     DIAS: DIAS.map(porBloque),
     DIAS_V1: DIAS_V1.map(porBloque),
+    POLLO: POLLO.map(function (r) { return { id: r[0], alGusto: r[5], pasos: r[6], tip: r[7] }; }),
     SALSAS: SALSAS.map(function (s) {
       const t = sumarNutrientes(s.ing); // macros por porción
       const nutri = { kcal: Math.round(t.kcal / s.rinde), p: r1(t.p / s.rinde), g: r1(t.g / s.rinde), c: r1(t.c / s.rinde), f: r1(t.f / s.rinde) };

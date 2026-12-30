@@ -18,7 +18,7 @@
     { id: '15', nombre: '15 días', desde: 1, hasta: 15 }
   ];
   const CATEGORIAS = ['Desayuno', 'Almuerzo', 'Merienda', 'Cena', 'Salsa', 'Postre', 'Otro'];
-  const SUBS = ['salsas', 'reels', 'misrecetas'];
+  const SUBS = ['salsas', 'pollo', 'reels', 'misrecetas'];
   const TIENDA_IDS = D.TIENDAS.map(function (t) { return t.id; });
 
   // ---------- Utilidades ----------
@@ -187,6 +187,7 @@
   let vista = 'plan';
   let sub = 'salsas';
   let catReel = 'Todos';
+  let porcPollo = 1;
   let cambio = null; // { dia, bloque } mientras el diálogo está abierto
 
   // ---------- Cálculos ----------
@@ -583,6 +584,7 @@
       if (a.dataset.sub === sub) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
     });
     if (sub === 'salsas') renderSalsas();
+    else if (sub === 'pollo') renderPollo();
     else if (sub === 'reels') renderReels();
     else renderMisRecetas();
   }
@@ -599,6 +601,25 @@
         '<div class="acciones"><button type="button" class="btn ' + (en ? 'secundario' : '') + '" data-act="salsa-lista" data-id="' + s.id + '" data-fk="sl-' + s.id + '">' +
         (en ? 'Quitar de la lista' : 'Agregar a la lista') + '</button>' +
         '<button type="button" class="btn secundario" data-act="salsa-dia" data-id="' + s.id + '" data-fk="sd-' + s.id + '">Sumar al Día ' + E.diaActual + '</button></div></article>';
+    }).join(''));
+  }
+
+  function renderPollo() {
+    pintar($('#pollo-porc'), [1, 2, 3, 4].map(function (n) {
+      return '<button type="button" data-act="pollo-porc" data-n="' + n + '" data-fk="pp-' + n + '" aria-pressed="' + (n === porcPollo) + '">' + n + (n === 1 ? ' porción' : '') + '</button>';
+    }).join(''));
+    pintar($('#pollo'), D.POLLO.map(function (r) {
+      const c = D.COMIDAS[r.id];
+      const enPlan = diaE(E.diaActual).comidas[c.bloque].id === c.id;
+      const b = c.bloque === 'cena' ? 'la cena' : 'el almuerzo';
+      return '<article class="tarjeta receta comida"><h3>' + c.nombre + '</h3>' +
+        '<div class="rasgos"><span>' + (c.bloque === 'cena' ? 'Cena' : 'Almuerzo') + '</span><span>' + c.min + ' min</span>' + (c.altaProteina ? '<span class="ap">Alto en proteína</span>' : '') + '</div>' +
+        htmlMacros(c.nutri) +
+        '<details data-dk="' + r.id + '"><summary data-fk="s-' + r.id + '">Ver receta</summary><div class="detalle">' + htmlIngredientes(c, porcPollo) +
+        '<p><strong>Al gusto:</strong> ' + r.alGusto + '</p><br><ol>' + r.pasos.map(function (p) { return '<li>' + p + '</li>'; }).join('') + '</ol>' +
+        '<p><strong>Consejo:</strong> ' + r.tip + '</p></div></details>' +
+        '<div class="acciones">' + (enPlan ? '<p class="plataforma">Ya es ' + b + ' del Día ' + E.diaActual + '</p>' :
+          '<button type="button" class="btn" data-act="usar" data-id="' + r.id + '" data-fk="up-' + r.id + '">Usar en ' + b + ' del Día ' + E.diaActual + '</button>') + '</div></article>';
     }).join(''));
   }
 
@@ -953,6 +974,7 @@
       const s = D.SALSAS.find(function (x) { return x.id === d.id; });
       sumarExtra(s.nombre, s.nutri);
     },
+    'pollo-porc': function (d) { porcPollo = Number(d.n); renderPollo(); },
     'reel-cat': function (d) { catReel = d.v; renderReels(); },
     'reel-ver': function (d, btn) {
       const caja = document.querySelector('[data-visor="' + d.id + '"]');
