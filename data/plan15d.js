@@ -92,6 +92,8 @@
     maicena:        { nombre: 'Fécula de maíz', tienda: 'd1', u: 'g', n: [381, 0.3, 0.1, 91, 0.9], pack: [200, 'caja', 'cajas', '200 g'] },
     mantequilla:    { nombre: 'Mantequilla', tienda: 'd1', u: 'g', n: [717, 0.9, 81, 0.1, 0], pack: [125, 'barra', 'barras', '125 g'] },
     mostaza:        { nombre: 'Mostaza', tienda: 'd1', u: 'g', n: [66, 4, 4, 5, 3], pack: [200, 'frasco', 'frascos', '200 g'] },
+    vinagre:        { nombre: 'Vinagre blanco o de frutas', tienda: 'd1', u: 'ml', n: [18, 0, 0, 0.6, 0], pack: [500, 'botella', 'botellas', '500 ml'] },
+    balsamico:      { nombre: 'Vinagre balsámico', tienda: 'd1', u: 'ml', n: [88, 0.5, 0, 17, 0], pack: [250, 'botella', 'botellas', '250 ml'] },
     miel:           { nombre: 'Miel', tienda: 'd1', u: 'g', n: [304, 0.3, 0, 82, 0.2], pack: [250, 'frasco', 'frascos', '250 g'] },
 
     // Ara
@@ -164,7 +166,7 @@
 
     // Almuerzos
     ['a1', 'almuerzo', 'Pollo a la plancha con arroz, ensalada y aguacate', 25, true,
-      { pollo: 180, arroz: 70, lechuga: 60, tomate: 80, aguacate: 50, aceite: 8 },
+      { pollo: 180, arroz: 70, lechuga: 60, tomate: 80, aguacate: 50, aceite: 3 },
       'Adoba el pollo con ajo, sal y comino. Sella 5 a 6 minutos por lado. Sirve con arroz, ensalada fresca y aguacate.',
       'Cambia el arroz por 250 g de papa.'],
     ['a2', 'almuerzo', 'Lentejas guisadas con carne molida y arroz', 40, true,
@@ -172,8 +174,8 @@
       'Cocina las lentejas con zanahoria. Aparte dora la carne con hogao, mezcla todo y deja espesar. Sirve con arroz.',
       'Cambia la carne molida por 2 huevos.'],
     ['a3', 'almuerzo', 'Tilapia con patacón, arroz y ensalada de repollo', 30, true,
-      { tilapia: 220, platano: 120, arroz: 40, repollo: 80, zanahoria: 30, limon: 1, aceite: 10 },
-      'Sella la tilapia 3 a 4 minutos por lado. Hornea o dora el patacón con poco aceite. Mezcla repollo, zanahoria y limón.',
+      { tilapia: 220, platano: 120, arroz: 40, repollo: 80, zanahoria: 30, limon: 0.5, aceite: 5 },
+      'Sella la tilapia 3 a 4 minutos por lado. Hornea o dora el patacón con poco aceite. Mezcla repollo y zanahoria con la vinagreta.',
       'Cambia la tilapia por atún o pollo.'],
     ['a4', 'almuerzo', 'Sudado de res con papa y yuca', 50, true,
       { res: 180, papa: 150, yuca: 80, arroz: 30, tomate: 80, cebolla: 40, aceite: 5 },
@@ -208,12 +210,12 @@
       'Sella la carne en bistecs delgados y termina en hogao tapado. Sirve con papa cocida, arroz y pepino con limón.',
       'Hazlo con lomo de cerdo.'],
     ['a12', 'almuerzo', 'Bowl de atún, arroz, maíz y aguacate', 15, true,
-      { atun: 160, arroz: 65, maiz: 60, tomate: 80, pepino: 80, aguacate: 60, limon: 1 },
-      'Arma el bowl con arroz ya cocido, atún, maíz y verduras picadas. Aliña con limón, sal y cilantro.',
+      { atun: 160, arroz: 65, maiz: 60, tomate: 80, pepino: 80, aguacate: 50 },
+      'Arma el bowl con arroz ya cocido, atún, maíz y verduras picadas. Aliña con la vinagreta.',
       'Con arroz del día anterior queda listo en 10 minutos.'],
     ['a13', 'almuerzo', 'Pollo en salsa criolla con yuca y ensalada', 35, true,
-      { pollo: 180, yuca: 150, tomate: 100, cebolla: 40, lechuga: 60, aguacate: 40, aceite: 5 },
-      'Cocina la yuca hasta que abra. Sella el pollo y termina la cocción en la salsa de tomate y cebolla.',
+      { pollo: 180, yuca: 150, tomate: 100, cebolla: 40, lechuga: 60, aguacate: 40, aceite: 3 },
+      'Cocina la yuca hasta que abra. Sella el pollo y termina la cocción en la salsa de tomate y cebolla. Aliña la ensalada con la vinagreta.',
       'Cambia la yuca por papa o plátano.'],
     ['a14', 'almuerzo', 'Albóndigas en salsa con arroz y habichuelas', 35, true,
       { molida: 170, avena: 15, tomate: 120, arroz: 50, habichuela: 120, aceite: 5 },
@@ -292,8 +294,8 @@
       'Cocina zanahoria, papa, cebolla y pollo. Retira y desmecha el pollo, licúa el resto con la leche y sirve con el queso.',
       'Cambia la zanahoria por espinaca o brócoli.'],
     ['c4', 'cena', 'Ensalada tibia de atún, papa, huevo y habichuela', 25, true,
-      { atun: 105, huevo: 1, papa: 180, habichuela: 80, tomate: 60, aceite: 10 },
-      'Cocina papa, huevo y habichuela en la misma olla. Mezcla con atún, tomate, aceite, limón y sal.',
+      { atun: 105, huevo: 1, papa: 180, habichuela: 80, tomate: 60, aceite: 2 },
+      'Cocina papa, huevo y habichuela en la misma olla. Mezcla con atún, tomate y la vinagreta.',
       'Reemplaza el atún por pollo desmechado.'],
     ['c5', 'cena', 'Salteado de res con verduras y arroz', 20, true,
       { res: 150, brocoli: 100, pimenton: 60, zanahoria: 50, cebolla: 30, arroz: 45, aceite: 8 },
@@ -308,12 +310,12 @@
       'Dora la carne con comino y ajo. Sirve en las tortillas calientes con tomate, lechuga y aguacate.',
       'Cambia la mitad de la carne por fríjoles.'],
     ['c8', 'cena', 'Arepa con huevos, jamón y ensalada fresca', 12, true,
-      { arepa: 1, huevo: 3, jamon: 80, tomate: 80, cebolla: 20, pepino: 80, aceite: 5 },
-      'Revuelve los huevos con el jamón picado y sírvelos sobre la arepa asada. Acompaña con la ensalada con limón.',
+      { arepa: 1, huevo: 3, jamon: 80, tomate: 80, cebolla: 20, pepino: 80, aceite: 3 },
+      'Revuelve los huevos con el jamón picado y sírvelos sobre la arepa asada. Acompaña con la ensalada y su vinagreta.',
       'Cambia el jamón por pollo desmechado o una lata de atún.'],
     ['c9', 'cena', 'Cerdo asado con maduro y ensalada de repollo', 25, true,
-      { cerdo: 170, platano: 100, repollo: 100, zanahoria: 40, limon: 1, aceite: 5 },
-      'Asa el cerdo en medallones y el maduro en la misma sartén. Sirve con repollo y zanahoria con limón.',
+      { cerdo: 170, platano: 100, repollo: 100, zanahoria: 40, aceite: 3 },
+      'Asa el cerdo en medallones y el maduro en la misma sartén. Sirve con repollo y zanahoria aliñados con la vinagreta.',
       'Cambia el maduro por papa cocida.'],
     ['c10', 'cena', 'Tilapia con papa y verduras al vapor', 25, true,
       { tilapia: 200, papa: 180, habichuela: 100, zanahoria: 60, aceite: 10 },
@@ -332,8 +334,8 @@
       'Adoba la tilapia con comino, paprika y limón, séllala y desmenúzala. Sirve en las tortillas con repollo, aguacate y yogur.',
       'Con atún quedan listos en 5 minutos.'],
     ['c14', 'cena', 'Trucha con maduro y ensalada de repollo', 25, true,
-      { trucha: 190, platano: 100, repollo: 100, zanahoria: 40, limon: 1, aceite: 3 },
-      'Asa el maduro en tajadas y sella la trucha 4 minutos por el lado de la piel y 2 por el otro. Sirve con repollo y zanahoria con limón.',
+      { trucha: 190, platano: 100, repollo: 100, zanahoria: 40, limon: 0.5, aceite: 2 },
+      'Asa el maduro en tajadas y sella la trucha 4 minutos por el lado de la piel y 2 por el otro. Sirve con repollo y zanahoria aliñados con la vinagreta.',
       'Cambia la trucha por tilapia.']
   ];
 
@@ -349,14 +351,14 @@
       { pan: 2, atun: 100, aguacate: 50, mandarina: 1 },
       'Machaca el aguacate sobre el pan, cubre con el atún y ponle limón.', 'Cambia el atún por jamón de pavo.'],
     ['ka1', 'almuerzo', 'Bowl frío de garbanzos y atún', 10, false,
-      { garbanzo_lata: 180, atun: 105, tomate: 100, pepino: 100, aguacate: 50, limon: 1, aceite: 8 },
-      'Enjuaga los garbanzos y mezcla todo con limón, aceite y sal.', 'Usa fríjoles de lata.'],
+      { garbanzo_lata: 180, atun: 105, tomate: 100, pepino: 100, aguacate: 50 },
+      'Enjuaga los garbanzos y mezcla todo con la vinagreta.', 'Usa fríjoles de lata.'],
     ['ka2', 'almuerzo', 'Wraps de jamón, fríjoles y queso', 10, false,
       { tortilla: 2, jamon: 120, frijol_lata: 120, queso: 30, lechuga: 40, tomate: 60 },
       'Machaca los fríjoles, úntalos en las tortillas y rellena con el resto.', 'Cambia el jamón por atún.'],
     ['ka3', 'almuerzo', 'Ensalada de pollo asado con maíz y pan', 10, false,
       { pollo_asado: 150, maiz: 80, lechuga: 80, tomate: 80, aguacate: 60, pan: 2 },
-      'Compra pollo asado, quítale la piel, desmecha y mezcla con las verduras.', 'Lo que sobre alcanza para la cena.'],
+      'Compra pollo asado, quítale la piel, desmecha y mezcla con las verduras y la vinagreta.', 'Lo que sobre alcanza para la cena.'],
     ['km1', 'merienda', 'Yogur griego con maní', 2, false,
       { yogur: 200, mani: 20 }, 'Sirve y listo.', 'Agrega canela o fruta.'],
     ['km2', 'merienda', 'Tostada con queso y vaso de leche', 3, false,
@@ -368,8 +370,8 @@
       { pan: 3, atun: 105, tomate: 60, lechuga: 40, aguacate: 40, yogur: 30 },
       'Mezcla el atún con el yogur y arma el sándwich con la verdura.', 'Hazlo con pollo asado.'],
     ['kc2', 'cena', 'Ensalada de pollo asado y garbanzos', 8, false,
-      { pollo_asado: 120, garbanzo_lata: 120, tomate: 80, pepino: 100, aceite: 5 },
-      'Enjuaga los garbanzos y mézclalos con la verdura picada, el pollo desmechado y limón.', 'Cambia el pollo por atún.'],
+      { pollo_asado: 120, garbanzo_lata: 120, tomate: 80, pepino: 100 },
+      'Enjuaga los garbanzos y mézclalos con la verdura picada, el pollo desmechado y la vinagreta.', 'Cambia el pollo por atún.'],
     ['kc3', 'cena', 'Wraps de pollo asado con repollo', 8, false,
       { tortilla: 2, pollo_asado: 120, repollo: 60, zanahoria: 30, yogur: 40 },
       'Mezcla repollo, zanahoria y yogur. Rellena las tortillas con el pollo desmechado.', 'Úsalo con lo que sobró del almuerzo.']
@@ -482,6 +484,57 @@
       tip: 'También sirve para adobar el pollo desde la noche anterior.' }
   ];
 
+  // VINAGRETAS: mismo formato de las salsas. Cada porción son unas 2 cucharadas.
+  const VINAGRETAS = [
+    { id: 'v_limon', nombre: 'Vinagreta de limón y cilantro', min: 5, rinde: 4, porcion: '2 cucharadas',
+      ing: { aceite: 30, limon: 2 }, alGusto: 'Cilantro picado, medio diente de ajo, sal y pimienta',
+      pasos: ['Exprime los limones y mezcla el jugo con la sal y el ajo rallado.', 'Agrega el aceite en hilo mientras bates con un tenedor.', 'Termina con el cilantro picado.'],
+      usos: 'Repollo con zanahoria, bowls de atún, garbanzos, pescado', guarda: 'Nevera: 3 días',
+      tip: 'Pon el cilantro al momento de servir para que no se oscurezca.' },
+    { id: 'v_mostaza', nombre: 'Vinagreta de mostaza y miel', min: 3, rinde: 4, porcion: '2 cucharadas',
+      ing: { aceite: 25, vinagre: 20, mostaza: 20, miel: 10 }, alGusto: 'Sal y pimienta',
+      pasos: ['Pon todo en un frasco con tapa.', 'Agita 20 segundos hasta que se vea cremosa.', 'Prueba y ajusta la sal.'],
+      usos: 'Lechuga y tomate, papa cocida, pollo a la plancha', guarda: 'Nevera: 7 días',
+      tip: 'La mostaza ayuda a que el aceite y el vinagre no se separen.' },
+    { id: 'v_maracuya', nombre: 'Vinagreta de maracuyá', min: 5, rinde: 4, porcion: '2 cucharadas',
+      ing: { maracuya: 80, aceite: 20, miel: 10 }, alGusto: 'Sal, pimienta y una pizca de ají',
+      pasos: ['Cuela la pulpa para retirar las semillas.', 'Mézclala con la miel y la sal.', 'Agrega el aceite batiendo hasta que espese un poco.'],
+      usos: 'Repollo, espinaca, trucha, cerdo asado', guarda: 'Nevera: 4 días',
+      tip: 'Guarda unas semillas para decorar.' },
+    { id: 'v_italiana', nombre: 'Vinagreta italiana de orégano', min: 5, rinde: 4, porcion: '2 cucharadas',
+      ing: { aceite: 30, vinagre: 30 }, alGusto: 'Orégano, medio diente de ajo, sal y pimienta',
+      pasos: ['Disuelve la sal en el vinagre.', 'Agrega ajo rallado y orégano.', 'Bate con el aceite y deja reposar 10 minutos.'],
+      usos: 'Lechuga, tomate y pepino, garbanzos, pasta fría', guarda: 'Nevera: 3 días. Sin ajo fresco, 7 días',
+      tip: 'Si tienes aceite de oliva, aquí es donde más se nota.' },
+    { id: 'v_yogur', nombre: 'Vinagreta cremosa de yogur', min: 5, rinde: 4, porcion: '2 cucharadas',
+      ing: { yogur: 100, limon: 1, aceite: 10 }, alGusto: 'Ajo, cilantro o eneldo, sal y pimienta',
+      pasos: ['Mezcla el yogur con el limón y el ajo rallado.', 'Agrega el aceite y las hierbas.', 'Aligérala con una cucharada de agua si queda espesa.'],
+      usos: 'Tomate y pepino, repollo, pollo apanado, papa', guarda: 'Nevera: 3 días',
+      tip: 'Es la más baja en calorías y suma algo de proteína.' },
+    { id: 'v_balsamica', nombre: 'Vinagreta balsámica', min: 3, rinde: 4, porcion: '2 cucharadas',
+      ing: { aceite: 30, balsamico: 30, mostaza: 8 }, alGusto: 'Sal y pimienta',
+      pasos: ['Mezcla el balsámico con la mostaza y la sal.', 'Agrega el aceite en hilo mientras bates.'],
+      usos: 'Espinaca con fresas y queso, tomate, verduras asadas', guarda: 'Nevera: 7 días',
+      tip: 'Agítala antes de servir, es normal que se separe.' },
+    { id: 'v_mani', nombre: 'Vinagreta de maní y limón', min: 5, rinde: 4, porcion: '2 cucharadas',
+      ing: { crema_mani: 30, limon: 2, aceite: 5, miel: 8 }, alGusto: 'Un chorrito de salsa de soya, jengibre y agua tibia',
+      pasos: ['Mezcla la mantequilla de maní con dos cucharadas de agua tibia.', 'Agrega limón, miel, soya y jengibre.', 'Termina con el aceite y más agua hasta que quede fluida.'],
+      usos: 'Repollo con zanahoria, pepino, wraps de pollo', guarda: 'Nevera: 5 días',
+      tip: 'No la uses si alguien en la mesa es alérgico al maní.' },
+    { id: 'v_mandarina', nombre: 'Vinagreta de mandarina y jengibre', min: 5, rinde: 4, porcion: '2 cucharadas',
+      ing: { mandarina: 1, aceite: 20, vinagre: 10, mostaza: 8 }, alGusto: 'Jengibre rallado, sal y pimienta',
+      pasos: ['Exprime la mandarina y cuela el jugo.', 'Mézclalo con vinagre, mostaza y jengibre.', 'Bate con el aceite.'],
+      usos: 'Espinaca, zanahoria, pollo y pescado', guarda: 'Nevera: 3 días',
+      tip: 'También funciona con naranja.' }
+  ];
+
+  // Comida → vinagreta de su ensalada. Una porción se suma a los ingredientes y macros de la comida.
+  const VINAGRETA_DE = {
+    a1: 'v_mostaza', a3: 'v_limon', a12: 'v_limon', a13: 'v_italiana',
+    c4: 'v_mostaza', c8: 'v_yogur', c9: 'v_maracuya', c14: 'v_maracuya',
+    ka1: 'v_limon', ka3: 'v_mostaza', kc2: 'v_italiana', p5: 'v_yogur'
+  };
+
   /*
    * RECETAS DE POLLO
    * Cantidades por porción. También quedan disponibles al intercambiar comidas del plan.
@@ -505,8 +558,8 @@
       ['Mezcla mostaza, miel, ajo y dos cucharadas de agua.', 'Dora el pollo en tiras 6 minutos a fuego medio-alto.', 'Baja el fuego, agrega la salsa y cocina 3 minutos hasta que brille.', 'Sirve con arroz y brócoli al vapor.'],
       'Agrega la salsa al final: la miel se quema rápido.'],
     ['p5', 'almuerzo', 'Pechuga apanada en avena con papa y ensalada', 35,
-      { pollo: 170, huevo: 0.5, avena: 35, papa: 150, repollo: 100, zanahoria: 40, limon: 1, aceite: 8 }, 'Ajo en polvo, paprika, sal y pimienta',
-      ['Tritura un poco la avena y mézclala con las especias.', 'Pasa la pechuga delgada por huevo batido y luego por la avena.', 'Rocía con el aceite y hornea 20 minutos a 200 °C, dándole la vuelta a la mitad.', 'Sirve con papa cocida y ensalada de repollo, zanahoria y limón.'],
+      { pollo: 170, huevo: 0.5, avena: 35, papa: 150, repollo: 100, zanahoria: 40, aceite: 6 }, 'Ajo en polvo, paprika, sal y pimienta',
+      ['Tritura un poco la avena y mézclala con las especias.', 'Pasa la pechuga delgada por huevo batido y luego por la avena.', 'Rocía con el aceite y hornea 20 minutos a 200 °C, dándole la vuelta a la mitad.', 'Sirve con papa cocida y ensalada de repollo y zanahoria con la vinagreta.'],
       'Congela pechugas ya apanadas, separadas con papel.'],
     ['p6', 'almuerzo', 'Pastel de papa y pollo con bechamel', 50,
       { pollo: 170, papa: 220, leche: 120, harina: 8, mantequilla: 8, queso: 15, cebolla: 30 }, 'Ajo, nuez moscada, sal y pimienta',
@@ -575,7 +628,7 @@
   ];
 
   // Productos que se conservan meses: si sobra bastante, la lista los separa como despensa.
-  const DESPENSA = ['arroz', 'lenteja', 'frijol', 'garbanzo', 'pasta', 'avena', 'mani', 'aceite', 'harina', 'maicena', 'mantequilla', 'mostaza', 'miel', 'chia', 'crema_mani'];
+  const DESPENSA = ['arroz', 'lenteja', 'frijol', 'garbanzo', 'pasta', 'avena', 'mani', 'aceite', 'harina', 'maicena', 'mantequilla', 'mostaza', 'miel', 'vinagre', 'balsamico', 'chia', 'crema_mani'];
 
   function sumarNutrientes(ingredientes) {
     const total = [0, 0, 0, 0, 0];
@@ -590,6 +643,13 @@
 
   function r1(x) { return Math.round(x * 10) / 10; }
 
+  // Agrega los macros de una porción a una receta definida por tanda.
+  function porPorcion(s) {
+    const t = sumarNutrientes(s.ing);
+    const nutri = { kcal: Math.round(t.kcal / s.rinde), p: r1(t.p / s.rinde), g: r1(t.g / s.rinde), c: r1(t.c / s.rinde), f: r1(t.f / s.rinde) };
+    return Object.assign({ nutri: nutri }, s);
+  }
+
   function porBloque(fila) {
     return { desayuno: fila[0], almuerzo: fila[1], merienda: fila[2], cena: fila[3] };
   }
@@ -598,10 +658,13 @@
   function registrar(filas, comodin) {
     filas.forEach(function (f) {
       const bloque = BLOQUES.find(function (b) { return b.id === f[1]; });
-      const nutri = sumarNutrientes(f[5]);
+      const vin = VINAGRETAS.find(function (v) { return v.id === VINAGRETA_DE[f[0]]; });
+      const ing = Object.assign({}, f[5]);
+      if (vin) Object.keys(vin.ing).forEach(function (id) { ing[id] = (ing[id] || 0) + vin.ing[id] / vin.rinde; });
+      const nutri = sumarNutrientes(ing);
       COMIDAS[f[0]] = {
         id: f[0], bloque: f[1], nombre: f[2], min: f[3], cocina: f[4],
-        ingredientes: f[5], prep: f[6], cambio: f[7], comodin: comodin,
+        ingredientes: ing, vinagreta: vin ? vin.id : null, prep: f[6], cambio: f[7], comodin: comodin,
         nutri: nutri, // { kcal, p, g, c, f } por porción 1x
         altaProteina: nutri.p >= bloque.altaProteina,
         rapida: f[3] <= 15,
@@ -625,11 +688,8 @@
     DIAS: DIAS.map(porBloque),
     DIAS_V1: DIAS_V1.map(porBloque),
     POLLO: POLLO.map(function (r) { return { id: r[0], alGusto: r[5], pasos: r[6], tip: r[7] }; }),
-    SALSAS: SALSAS.map(function (s) {
-      const t = sumarNutrientes(s.ing); // macros por porción
-      const nutri = { kcal: Math.round(t.kcal / s.rinde), p: r1(t.p / s.rinde), g: r1(t.g / s.rinde), c: r1(t.c / s.rinde), f: r1(t.f / s.rinde) };
-      return Object.assign({ nutri: nutri }, s);
-    }),
+    SALSAS: SALSAS.map(porPorcion),
+    VINAGRETAS: VINAGRETAS.map(porPorcion),
     EXTRAS: EXTRAS.map(function (e) {
       return { id: e.id, nombre: e.nombre, nutri: { kcal: e.n[0], p: e.n[1], g: e.n[2], c: e.n[3], f: e.n[4] } };
     }),

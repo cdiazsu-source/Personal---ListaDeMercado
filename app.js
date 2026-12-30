@@ -36,7 +36,8 @@
     return 0;
   };
   const CATEGORIAS = ['Desayuno', 'Almuerzo', 'Merienda', 'Cena', 'Salsa', 'Postre', 'Otro'];
-  const SUBS = ['salsas', 'pollo', 'reels', 'misrecetas'];
+  const TANDAS = D.SALSAS.concat(D.VINAGRETAS);
+  const SUBS = ['salsas', 'vinagretas', 'pollo', 'reels', 'misrecetas'];
   const TIENDA_IDS = D.TIENDAS.map(function (t) { return t.id; });
 
   // ---------- Utilidades ----------
@@ -123,7 +124,7 @@
       ['marcados', 'ocultos'].forEach(function (campo) {
         if (esObj(l[campo])) Object.keys(l[campo]).forEach(function (id) { if (valido(id) && l[campo][id] === true) e.lista[campo][id] = true; });
       });
-      if (esObj(l.salsas)) D.SALSAS.forEach(function (s) { if (l.salsas[s.id] === true) e.lista.salsas[s.id] = true; });
+      if (esObj(l.salsas)) TANDAS.forEach(function (s) { if (l.salsas[s.id] === true) e.lista.salsas[s.id] = true; });
       if (esObj(l.tiendas)) Object.keys(l.tiendas).forEach(function (id) {
         if (valido(id) && TIENDA_IDS.includes(l.tiendas[id])) e.lista.tiendas[id] = l.tiendas[id];
       });
@@ -278,7 +279,7 @@
       });
     }
     // Cada salsa elegida suma una tanda completa.
-    D.SALSAS.forEach(function (s) {
+    TANDAS.forEach(function (s) {
       if (L.salsas[s.id]) Object.keys(s.ing).forEach(function (id) { suma[id] = (suma[id] || 0) + s.ing[id]; });
     });
     const items = [];
@@ -341,6 +342,12 @@
     }).join('') + '</div>';
   }
 
+  function htmlVinagreta(comida) {
+    if (!comida.vinagreta) return '';
+    const v = TANDAS.find(function (x) { return x.id === comida.vinagreta; });
+    return '<p class="con-vinagreta">Ensalada con ' + v.nombre.toLowerCase() + ' <button type="button" class="btn-texto" data-act="ver-vinagreta" data-id="' + v.id + '">Ver receta</button></p>';
+  }
+
   // Tarjeta de una comida. n = null cuando es un comodín suelto en los resultados.
   function htmlComida(comida, n, enResultados) {
     const b = D.BLOQUES.find(function (q) { return q.id === comida.bloque; });
@@ -367,7 +374,7 @@
       '<div class="comida-cab">' + ico(b.id) + '<span>' + (enResultados && n ? 'Día ' + n + ' (' + fechaCorta(n) + '), ' + b.nombre.toLowerCase() : b.nombre) + '</span>' +
       '<span class="tiempo">' + ico('reloj', 'chico') + comida.min + ' min</span></div>' +
       '<h3>' + esc(comida.nombre) + '</h3>' +
-      (rasgos.length ? '<div class="rasgos">' + rasgos.join('') + '</div>' : '') +
+      (rasgos.length ? '<div class="rasgos">' + rasgos.join('') + '</div>' : '') + htmlVinagreta(comida) +
       htmlMacros(sumar(cero(), comida.nutri, x)) +
       '<details data-dk="' + clave + '"><summary data-fk="s-' + clave + '">Ingredientes y preparación</summary><div class="detalle">' +
       htmlIngredientes(comida, x) +
@@ -394,7 +401,7 @@
     if (filtro === 'rapidos' && !comida.rapida) return false;
     if (filtro === 'sincocinar' && comida.cocina) return false;
     if (!busqueda) return true;
-    const texto = normal(comida.nombre + ' ' + comida.bloque + ' ' + Object.keys(comida.ingredientes).map(function (id) { return D.INGREDIENTES[id].nombre; }).join(' '));
+    const texto = normal(comida.nombre + (comida.vinagreta ? ' vinagreta ensalada ' : ' ') + comida.bloque + ' ' + Object.keys(comida.ingredientes).map(function (id) { return D.INGREDIENTES[id].nombre; }).join(' '));
     // Acepta plurales simples: "huevos" encuentra "huevo".
     return normal(busqueda).split(/\s+/).filter(Boolean).every(function (p) {
       return texto.includes(p) || (p.length > 4 && texto.includes(p.replace(/(es|s)$/, '')));
@@ -620,23 +627,38 @@
     document.querySelectorAll('.subnav a').forEach(function (a) {
       if (a.dataset.sub === sub) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
     });
-    if (sub === 'salsas') renderSalsas();
+    const nav = $('.subnav'), act = nav.querySelector('[aria-current]');
+    nav.scrollLeft = act.offsetLeft - nav.offsetLeft - (nav.clientWidth - act.offsetWidth) / 2;
+    if (sub === 'salsas') renderTandas('#c-salsas', D.SALSAS);
+    else if (sub === 'vinagretas') renderTandas('#c-vinagretas', D.VINAGRETAS);
     else if (sub === 'pollo') renderPollo();
     else if (sub === 'reels') renderReels();
     else renderMisRecetas();
   }
 
-  function renderSalsas() {
-    pintar($('#salsas'), D.SALSAS.map(function (s) {
+  // Días del plan que usan una vinagreta, con los intercambios actuales.
+  function diasCon(id) {
+    const out = [];
+    for (let n = 1; n <= E.dias.length; n++) D.BLOQUES.forEach(function (b) {
+      if (comidaDe(n, b.id).vinagreta === id) out.push(fechaCorta(n) + ' (' + b.nombre.toLowerCase() + ')');
+    });
+    return out;
+  }
+
+  // Salsas y vinagretas comparten la misma tarjeta.
+  function renderTandas(sel, lista) {
+    pintar($(sel), lista.map(function (s) {
+      const dias = diasCon(s.id);
       const en = !!E.lista.salsas[s.id];
       return '<article class="tarjeta receta comida"><h3>' + s.nombre + '</h3>' +
         '<div class="rasgos"><span>' + s.min + ' min</span><span>Rinde ' + s.rinde + ' porciones de ' + s.porcion + '</span></div>' +
         htmlMacros(s.nutri) + '<p><strong>Va con:</strong> ' + s.usos + '</p>' +
+        (dias.length ? '<p class="plataforma">En tu plan: ' + dias.join(', ') + '</p>' : '') +
         '<details data-dk="' + s.id + '"><summary data-fk="s-' + s.id + '">Ver receta</summary><div class="detalle">' + htmlIngredientes({ ingredientes: s.ing }, 1) +
         '<p><strong>Al gusto:</strong> ' + s.alGusto + '</p><br><ol>' + s.pasos.map(function (p) { return '<li>' + p + '</li>'; }).join('') + '</ol>' +
         '<p><strong>Consejo:</strong> ' + s.tip + '</p><p><strong>Conservación:</strong> ' + s.guarda + '.</p></div></details>' +
         '<div class="acciones"><button type="button" class="btn ' + (en ? 'secundario' : '') + '" data-act="salsa-lista" data-id="' + s.id + '" data-fk="sl-' + s.id + '">' +
-        (en ? 'Quitar de la lista' : 'Agregar a la lista') + '</button>' +
+        (en ? 'Quitar de la lista' : dias.length ? 'Agregar tanda extra a la lista' : 'Agregar a la lista') + '</button>' +
         '<button type="button" class="btn secundario" data-act="salsa-dia" data-id="' + s.id + '" data-fk="sd-' + s.id + '">Sumar al Día ' + E.diaActual + '</button></div></article>';
     }).join(''));
   }
@@ -645,13 +667,13 @@
     pintar($('#pollo-porc'), [1, 2, 3, 4].map(function (n) {
       return '<button type="button" data-act="pollo-porc" data-n="' + n + '" data-fk="pp-' + n + '" aria-pressed="' + (n === porcPollo) + '">' + n + (n === 1 ? ' porción' : '') + '</button>';
     }).join(''));
-    pintar($('#pollo'), D.POLLO.map(function (r) {
+    pintar($('#c-pollo'), D.POLLO.map(function (r) {
       const c = D.COMIDAS[r.id];
       const enPlan = diaE(E.diaActual).comidas[c.bloque].id === c.id;
       const b = c.bloque === 'cena' ? 'la cena' : 'el almuerzo';
       return '<article class="tarjeta receta comida"><h3>' + c.nombre + '</h3>' +
         '<div class="rasgos"><span>' + (c.bloque === 'cena' ? 'Cena' : 'Almuerzo') + '</span><span>' + c.min + ' min</span>' + (c.altaProteina ? '<span class="ap">Alto en proteína</span>' : '') + '</div>' +
-        htmlMacros(c.nutri) +
+        htmlVinagreta(c) + htmlMacros(c.nutri) +
         '<details data-dk="' + r.id + '"><summary data-fk="s-' + r.id + '">Ver receta</summary><div class="detalle">' + htmlIngredientes(c, porcPollo) +
         '<p><strong>Al gusto:</strong> ' + r.alGusto + '</p><br><ol>' + r.pasos.map(function (p) { return '<li>' + p + '</li>'; }).join('') + '</ol>' +
         '<p><strong>Consejo:</strong> ' + r.tip + '</p></div></details>' +
@@ -689,7 +711,7 @@
       return '<button type="button" class="chip" data-act="reel-cat" data-v="' + c + '" data-fk="rcat-' + c + '" aria-pressed="' + (c === catReel) + '">' + c + '</button>';
     }).join(''));
     const lista = E.reels.filter(function (r) { return catReel === 'Todos' || r.cat === catReel; });
-    pintar($('#reels'), lista.map(function (r) {
+    pintar($('#c-reels'), lista.map(function (r) {
       const info = infoReel(r.url);
       return '<article class="tarjeta receta"><div class="dia-cab-fila"><span class="plataforma">' + esc(info.nombre) + '</span><span class="ayuda">' + r.cat + '</span></div>' +
         '<h3>' + esc(r.nombre) + '</h3>' + (r.nota ? '<p>' + esc(r.nota) + '</p>' : '') +
@@ -703,7 +725,7 @@
   }
 
   function renderMisRecetas() {
-    pintar($('#misrecetas'), E.recetas.map(function (r) {
+    pintar($('#c-misrecetas'), E.recetas.map(function (r) {
       const foto = fotos.get(r.id);
       const conMacros = MACROS.some(function (m) { return r.nutri[m.k] > 0; });
       const lineas = r.ing.split('\n').map(function (x) { return x.trim(); }).filter(Boolean);
@@ -998,7 +1020,7 @@
       toast('Ajustes borrados', antes);
     },
     'salsa-lista': function (d) {
-      const s = D.SALSAS.find(function (x) { return x.id === d.id; }), L = E.lista;
+      const s = TANDAS.find(function (x) { return x.id === d.id; }), L = E.lista;
       if (L.salsas[d.id]) delete L.salsas[d.id];
       else {
         L.salsas[d.id] = true;
@@ -1009,8 +1031,16 @@
       toast(L.salsas[d.id] ? 'Ingredientes de ' + s.nombre + ' en la lista' : s.nombre + ' quitada de la lista');
     },
     'salsa-dia': function (d) {
-      const s = D.SALSAS.find(function (x) { return x.id === d.id; });
+      const s = TANDAS.find(function (x) { return x.id === d.id; });
       sumarExtra(s.nombre, s.nutri);
+    },
+    'ver-vinagreta': function (d) {
+      history.pushState(null, '', '#vinagretas');
+      navegar();
+      const det = document.querySelector('details[data-dk="' + d.id + '"]');
+      det.open = true;
+      det.closest('article').scrollIntoView({ block: 'start' });
+      det.querySelector('summary').focus({ preventScroll: true });
     },
     'pollo-porc': function (d) { porcPollo = Number(d.n); renderPollo(); },
     'reel-cat': function (d) { catReel = d.v; renderReels(); },

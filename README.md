@@ -10,6 +10,7 @@ HTML, CSS y JavaScript vanilla. Sin frameworks, sin backend y sin dependencias e
 - **Contador de calorías, proteína, grasa, carbohidratos y fibra** con porciones de 0,5x a 2x, metas editables, desglose por bloque, extras y promedio de 15 días.
 - **Prioridad a pescado y pollo**: res y cerdo aparecen en una comida cada cuatro días.
 - **Salsas**: 12 recetas, entre ellas bechamel clásica y ligera, con macros por porción y opción de sumar sus ingredientes a la lista.
+- **Vinagretas**: 8 recetas. Las ensaladas del plan ya incluyen la suya en macros y lista.
 - **Recetas de pollo**: 12 recetas paso a paso que puedes poner en cualquier día del plan.
 - **Reels**: guarda enlaces de Instagram, TikTok, YouTube o Facebook por categoría y con notas.
 - **Mis recetas**: crea recetas propias con foto, ingredientes, pasos y macros opcionales.
@@ -25,7 +26,7 @@ HTML, CSS y JavaScript vanilla. Sin frameworks, sin backend y sin dependencias e
 ├── styles.css        Estilos mobile-first y temas
 ├── app.js            Estado, cálculos, render y exportaciones
 ├── data/
-│   └── plan15d.js    Ingredientes, comidas, días, comodines, salsas, recetas de pollo, extras y metas
+│   └── plan15d.js    Ingredientes, comidas, días, comodines, salsas, vinagretas, recetas de pollo, extras y metas
 └── README.md
 ```
 
@@ -74,6 +75,7 @@ Todo está en `data/plan15d.js`:
 - `DIAS`: qué comidas van en cada día.
 - `INICIO`: fecha del Día 1 (ahora, 1 de enero de 2027).
 - `SALSAS`: ingredientes por tanda, pasos y porciones.
+- `VINAGRETAS` y `VINAGRETA_DE`: recetas de vinagretas y qué comida usa cada una.
 - `POLLO`: recetas de pollo, con cantidades por porción.
 - `METAS`: metas por defecto.
 
