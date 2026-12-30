@@ -59,6 +59,7 @@ En cuentas gratuitas, GitHub Pages requiere que el repositorio sea público.
 
 - Cada comida se define por sus ingredientes. Sus macros se calculan al cargar la página sumando esos ingredientes, así que el contador y la lista siempre usan las mismas cantidades.
 - Los pesos son en crudo (o en seco) y limpios. La lista agrega un factor por cáscara, semillas y hueso.
+- Las cantidades se ajustan a los empaques de la tienda. Si con empaques completos falta 6 % o menos, no se agrega otro. La lista muestra cuánto usas y cuánto sobra, y separa la despensa que quizá ya tienes.
 - La lista multiplica por personas, días y porción activa. Los macros se muestran por persona.
 - Los extras suman al contador, pero no a la lista de mercado.
 - «Alto en proteína» significa, por porción de 1x: 30 g en desayuno, 45 g en almuerzo, 18 g en merienda y 40 g en cena. «Rápidos» son las comidas de 15 minutos o menos.
@@ -71,6 +72,7 @@ Todo está en `data/plan15d.js`:
 - `INGREDIENTES`: macros por 100 g (o por unidad), tienda y presentación.
 - `PLAN` y `COMODINES`: comidas con sus cantidades y preparación.
 - `DIAS`: qué comidas van en cada día.
+- `INICIO`: fecha del Día 1 (ahora, 1 de enero de 2027).
 - `SALSAS`: ingredientes por tanda, pasos y porciones.
 - `POLLO`: recetas de pollo, con cantidades por porción.
 - `METAS`: metas por defecto.

@@ -30,6 +30,7 @@
    *  n      macros por 100 g / 100 ml, o por 1 unidad si u = 'und' (peso crudo y limpio)
    *  merma  factor para pasar de porción limpia a compra (cáscara, semillas, hueso)
    *  pack   presentación de referencia [tamaño, singular, plural, detalle].
+   *  packChico  presentación menor para completar sin comprar de más [tamaño, singular, plural]
    *         Sin pack = se compra a granel (por peso o por unidad).
    */
   const INGREDIENTES = {
@@ -75,7 +76,7 @@
     fresa:          { nombre: 'Fresa', tienda: 'plaza', u: 'g', n: [32, 0.7, 0.3, 7.7, 2], merma: 1.1 },
 
     // D1
-    huevo:          { nombre: 'Huevos', tienda: 'd1', u: 'und', n: [72, 6.3, 4.8, 0.4, 0], pack: [30, 'cubeta', 'cubetas', 'x 30 und'] },
+    huevo:          { nombre: 'Huevos', tienda: 'd1', u: 'und', n: [72, 6.3, 4.8, 0.4, 0], pack: [30, 'cubeta', 'cubetas', 'x 30 und'], packChico: [12, 'docena', 'docenas'] },
     atun:           { nombre: 'Atún en agua', tienda: 'd1', u: 'g', n: [116, 25, 1, 0, 0], pack: [105, 'lata', 'latas', '≈105 g drenados'] },
     sardina:        { nombre: 'Sardinas en salsa de tomate', tienda: 'd1', u: 'g', n: [160, 17, 9, 1.5, 0.3], pack: [155, 'lata', 'latas', '155 g'] },
     leche:          { nombre: 'Leche semidescremada', tienda: 'd1', u: 'ml', n: [47, 3.2, 1.8, 4.8, 0], pack: [1000, 'bolsa', 'bolsas', '1 L'] },
@@ -563,10 +564,10 @@
   const FIJOS = [
     { id: 'f_ajo', nombre: 'Ajo', tienda: 'plaza', cant: 2, und: 'cabezas' },
     { id: 'f_cilantro', nombre: 'Cilantro (y guascas para el ajiaco)', tienda: 'plaza', cant: 1, und: 'atado' },
-    { id: 'f_sal', nombre: 'Sal', tienda: 'd1', cant: 1, und: 'bolsa' },
-    { id: 'f_especias', nombre: 'Comino, pimienta, color y paprika', tienda: 'd1', cant: 1, und: 'juego' },
-    { id: 'f_cafe', nombre: 'Café', tienda: 'd1', cant: 1, und: 'bolsa' },
-    { id: 'f_canela', nombre: 'Canela en polvo', tienda: 'ara', cant: 1, und: 'frasco' },
+    { id: 'f_sal', nombre: 'Sal', tienda: 'd1', cant: 1, und: 'bolsa', despensa: true },
+    { id: 'f_especias', nombre: 'Comino, pimienta, color y paprika', tienda: 'd1', cant: 1, und: 'juego', despensa: true },
+    { id: 'f_cafe', nombre: 'Café', tienda: 'd1', cant: 1, und: 'bolsa', despensa: true },
+    { id: 'f_canela', nombre: 'Canela en polvo', tienda: 'ara', cant: 1, und: 'frasco', despensa: true },
     { id: 'f_cont', nombre: 'Contenedores herméticos para porciones', tienda: 'dollarcity', cant: 5, und: 'und', porPersona: true, unaVez: true },
     { id: 'f_frascos', nombre: 'Frascos con tapa para avena de nevera', tienda: 'dollarcity', cant: 2, und: 'und', porPersona: true, unaVez: true },
     { id: 'f_medidores', nombre: 'Juego de tazas y cucharas medidoras', tienda: 'dollarcity', cant: 1, und: 'juego', unaVez: true },
@@ -574,6 +575,9 @@
     { id: 'f_bolsas', nombre: 'Bolsas resellables para congelar', tienda: 'dollarcity', cant: 1, und: 'paquete' },
     { id: 'f_etiquetas', nombre: 'Cinta o etiquetas y marcador', tienda: 'dollarcity', cant: 1, und: 'juego', unaVez: true }
   ];
+
+  // Productos que se conservan meses: si sobra bastante, la lista los separa como despensa.
+  const DESPENSA = ['arroz', 'lenteja', 'frijol', 'garbanzo', 'pasta', 'avena', 'mani', 'aceite', 'harina', 'maicena', 'mantequilla', 'mostaza', 'miel', 'chia', 'crema_mani'];
 
   function sumarNutrientes(ingredientes) {
     const total = [0, 0, 0, 0, 0];
@@ -617,6 +621,8 @@
     BLOQUES: BLOQUES,
     INGREDIENTES: INGREDIENTES,
     COMIDAS: COMIDAS,
+    INICIO: [2027, 1, 1], // fecha del Día 1: año, mes, día
+    DESPENSA: DESPENSA,
     VERSION_PLAN: 2,
     DIAS: DIAS.map(porBloque),
     DIAS_V1: DIAS_V1.map(porBloque),

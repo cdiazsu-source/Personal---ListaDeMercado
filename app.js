@@ -13,10 +13,28 @@
     { k: 'f', nombre: 'Fibra', corto: 'Fibra', u: 'g', max: 200 }
   ];
   const RANGOS = [
-    { id: '7a', nombre: '7 días (1 a 7)', desde: 1, hasta: 7 },
-    { id: '7b', nombre: '7 días (8 a 14)', desde: 8, hasta: 14 },
-    { id: '15', nombre: '15 días', desde: 1, hasta: 15 }
+    { id: '7a', desde: 1, hasta: 7 },
+    { id: '7b', desde: 8, hasta: 15 },
+    { id: '15', desde: 1, hasta: 15 }
   ];
+  // Calendario: el Día 1 es D.INICIO.
+  const fecha = function (n) { return new Date(D.INICIO[0], D.INICIO[1] - 1, D.INICIO[2] + n - 1); };
+  const conFormato = function (op) {
+    const f = new Intl.DateTimeFormat('es-CO', op);
+    return function (n) { return f.format(fecha(n)); };
+  };
+  const semana = conFormato({ weekday: 'short' }), mes = conFormato({ month: 'short' });
+  const fechaLarga = conFormato({ weekday: 'long', day: 'numeric', month: 'long' });
+  const fechaCompleta = conFormato({ weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+  const fechaCorta = function (n) { return semana(n).replace('.', '') + ' ' + fecha(n).getDate() + ' ' + mes(n).replace('.', ''); };
+  const diaMes = conFormato({ day: 'numeric', month: 'long' });
+  RANGOS.forEach(function (r) { r.nombre = (r.hasta - r.desde + 1) + ' días (' + diaMes(r.desde) + ' al ' + diaMes(r.hasta) + ')'; });
+  // Número de día del plan que corresponde a hoy, o 0 si hoy está por fuera.
+  const hoy = function () {
+    const a = new Date();
+    for (let n = 1; n <= D.DIAS.length; n++) if (fecha(n).toDateString() === a.toDateString()) return n;
+    return 0;
+  };
   const CATEGORIAS = ['Desayuno', 'Almuerzo', 'Merienda', 'Cena', 'Salsa', 'Postre', 'Otro'];
   const SUBS = ['salsas', 'pollo', 'reels', 'misrecetas'];
   const TIENDA_IDS = D.TIENDAS.map(function (t) { return t.id; });
@@ -182,6 +200,7 @@
   }
 
   let E = cargar();
+  if (hoy()) E.diaActual = hoy(); // durante el plan, abre en el día de hoy
   let filtro = 'todos';
   let busqueda = '';
   let vista = 'plan';
@@ -218,6 +237,34 @@
     return nf0.format(cant) + ' ' + u;
   }
 
+  // Pasa de lo que piden las recetas a lo que se compra en la tienda.
+  function calcularCompra(g, bruto) {
+    if (!g.pack) {
+      if (g.u === 'und') {
+        const n = Math.ceil(bruto - 1e-9);
+        return { texto: n + ' und', uso: '', unidades: n, base: 'unidad', resto: 0 };
+      }
+      const gramos = Math.ceil(bruto / 50 - 1e-9) * 50;
+      return { texto: textoCantidad(gramos, 'g') + ' · ' + nf1.format(gramos / 500) + ' lb', uso: '', unidades: gramos / 500, base: 'libra (500 g)', resto: 0 };
+    }
+    const tam = g.pack[0], chico = g.packChico;
+    let n = Math.floor(bruto / tam + 1e-9), extra = 0;
+    const falta = bruto - n * tam;
+    // Si con los empaques completos falta 6 % o menos, no se abre otro.
+    if (falta > 1e-6 && !(n > 0 && falta <= bruto * 0.06)) {
+      if (chico && falta <= chico[0]) extra = 1; else n++;
+    }
+    const comprado = n * tam + (extra ? chico[0] : 0), sobra = comprado - bruto;
+    const partes = [];
+    if (n) partes.push(n + ' ' + (n === 1 ? g.pack[1] : g.pack[2]) + ' (' + g.pack[3] + ')');
+    if (extra) partes.push('1 ' + chico[1]);
+    const usa = g.u === 'und' ? Math.ceil(bruto - 1e-9) : Math.ceil(bruto / 10 - 1e-9) * 10;
+    let uso = 'Usas ' + textoCantidad(usa, g.u);
+    if (sobra < -1e-6) uso += ', alcanza casi justo';
+    else if (sobra / comprado >= 0.2) uso += ', te sobran ' + textoCantidad(g.u === 'und' ? Math.floor(sobra) : Math.round(sobra / 10) * 10, g.u);
+    return { texto: partes.join(' + '), uso: uso, unidades: comprado / tam, base: g.pack[1] + ' ' + g.pack[3], resto: Math.max(0, sobra / comprado) };
+  }
+
   // Lista generada: suma ingredientes del rango × porción × personas y redondea a compra.
   function construirLista() {
     const L = E.lista;
@@ -238,31 +285,18 @@
     Object.keys(D.INGREDIENTES).forEach(function (id) {
       if (!suma[id]) return;
       const g = D.INGREDIENTES[id];
-      const bruto = suma[id] * (g.merma || 1);
-      let texto, unidades, base;
-      if (g.pack) {
-        unidades = Math.ceil(bruto / g.pack[0] - 1e-9);
-        texto = textoCantidad(g.u === 'und' ? Math.ceil(bruto) : Math.ceil(bruto / 10) * 10, g.u) +
-          ' · ' + unidades + ' ' + (unidades === 1 ? g.pack[1] : g.pack[2]) + ' (' + g.pack[3] + ')';
-        base = g.pack[1] + ' ' + g.pack[3];
-      } else if (g.u === 'und') {
-        unidades = Math.ceil(bruto - 1e-9);
-        texto = unidades + ' und';
-        base = 'unidad';
-      } else {
-        const gramos = Math.ceil(bruto / 50 - 1e-9) * 50;
-        unidades = gramos / 500;
-        texto = textoCantidad(gramos, 'g') + ' · ' + nf1.format(unidades) + ' lb';
-        base = 'libra (500 g)';
-      }
-      items.push({ id: id, nombre: g.nombre, tienda: L.tiendas[id] || g.tienda, texto: texto, unidades: unidades, base: base, listo: !!L.marcados[id] });
+      const compra = calcularCompra(g, suma[id] * (g.merma || 1));
+      items.push(Object.assign({
+        id: id, nombre: g.nombre, tienda: L.tiendas[id] || g.tienda, listo: !!L.marcados[id],
+        despensa: D.DESPENSA.includes(id) && compra.resto >= 0.4
+      }, compra));
     });
     D.FIJOS.forEach(function (f) {
       const cant = f.cant * (f.porPersona ? L.personas : 1);
       items.push({
         id: f.id, nombre: f.nombre, tienda: L.tiendas[f.id] || f.tienda,
         texto: cant + ' ' + f.und + (f.unaVez ? ' · compra única' : ''),
-        unidades: cant, base: f.und === 'cabezas' ? 'cabeza' : (f.und === 'und' ? 'unidad' : f.und), listo: !!L.marcados[f.id]
+        unidades: cant, base: f.und === 'cabezas' ? 'cabeza' : (f.und === 'und' ? 'unidad' : f.und), listo: !!L.marcados[f.id], despensa: !!f.despensa
       });
     });
     const visibles = items.filter(function (i) { return !L.ocultos[i.id]; });
@@ -330,7 +364,7 @@
         '" data-fk="cambiar-' + b.id + '">' + ico('cambio') + 'Intercambiar con comodín</button>';
     }
     return '<article class="tarjeta comida">' +
-      '<div class="comida-cab">' + ico(b.id) + '<span>' + (enResultados && n ? 'Día ' + n + ', ' + b.nombre.toLowerCase() : b.nombre) + '</span>' +
+      '<div class="comida-cab">' + ico(b.id) + '<span>' + (enResultados && n ? 'Día ' + n + ' (' + fechaCorta(n) + '), ' + b.nombre.toLowerCase() : b.nombre) + '</span>' +
       '<span class="tiempo">' + ico('reloj', 'chico') + comida.min + ' min</span></div>' +
       '<h3>' + esc(comida.nombre) + '</h3>' +
       (rasgos.length ? '<div class="rasgos">' + rasgos.join('') + '</div>' : '') +
@@ -344,7 +378,8 @@
   function renderDias() {
     pintar($('#dias'), E.dias.map(function (_, i) {
       const n = i + 1;
-      return '<button type="button" data-act="dia" data-dia="' + n + '" data-fk="dia-' + n + '"' + (n === E.diaActual ? ' aria-current="true"' : '') + '><span>Día</span>' + n + '</button>';
+      return '<button type="button" data-act="dia" data-dia="' + n + '" data-fk="dia-' + n + '"' + (n === E.diaActual ? ' aria-current="true"' : '') +
+        ' aria-label="Día ' + n + ', ' + fechaCompleta(n) + (n === hoy() ? ', hoy' : '') + '"><span>' + (n === hoy() ? 'hoy' : semana(n).replace('.', '')) + '</span>' + fecha(n).getDate() + '<span>' + mes(n).replace('.', '') + '</span></button>';
     }).join(''));
   }
   function centrarDia() {
@@ -378,7 +413,7 @@
     const xs = D.BLOQUES.map(function (b) { return diaE(n).comidas[b.id].x; });
     const igual = xs.every(function (x) { return x === xs[0]; }) ? xs[0] : null;
     pintar($('#comidas'),
-      '<div class="dia-cab"><div class="dia-cab-fila"><h2>Día ' + n + '</h2>' +
+      '<div class="dia-cab"><div class="dia-cab-fila"><h2>Día ' + n + ' <small>' + fechaLarga(n) + '</small></h2>' +
       '<button type="button" class="btn-texto" data-act="reset-dia" data-fk="reset-dia">Restablecer el día</button></div>' +
       '<div class="porcion-dia"><span class="etiqueta">Porción de todo el día</span>' + segmentoPorcion(igual, n, 'todos', 'Porción de todo el día') + '</div>' +
       '<div class="mini">' + htmlMacros(totalDia(n)) + '</div></div>' +
@@ -455,7 +490,7 @@
     pintar($('#prom-bloques'), tabla('Bloque', filas, filaTabla('Promedio', prom)));
 
     pintar($('#tabla-dias'), tabla('Día', E.dias.map(function (_, i) {
-      return filaTabla('<button type="button" class="btn-texto" data-act="dia" data-dia="' + (i + 1) + '">Día ' + (i + 1) + '</button>', totalDia(i + 1));
+      return filaTabla('<button type="button" class="btn-texto" data-act="dia" data-dia="' + (i + 1) + '">Día ' + (i + 1) + '</button> <span class="ayuda">' + fechaCorta(i + 1) + '</span>', totalDia(i + 1));
     }), filaTabla('Promedio', prom)));
     notaMetas();
   }
@@ -493,7 +528,9 @@
         '<div class="tienda-cab"><div><h3>' + t.nombre + '</h3><p class="ayuda">' + t.nota + '</p></div>' +
         (items.length ? '<button type="button" class="btn-texto" data-act="marcar-tienda" data-t="' + t.id + '" data-fk="mt-' + t.id + '" data-v="' + (todos ? '' : '1') + '">' +
           (todos ? 'Desmarcar todo' : 'Marcar todo') + ' (' + listos + '/' + items.length + ')</button>' : '') + '</div>' +
-        '<ul class="items">' + items.map(function (i) { return htmlItem(i, presu); }).join('') + '</ul>' +
+        '<ul class="items">' + items.filter(function (i) { return !i.despensa; }).map(function (i) { return htmlItem(i, presu); }).join('') + '</ul>' +
+        (items.some(function (i) { return i.despensa; }) ? '<div class="despensa"><h4>Despensa</h4><p class="ayuda">Rinden más que estos días. Revisa primero si ya tienes en casa.</p></div><ul class="items">' +
+          items.filter(function (i) { return i.despensa; }).map(function (i) { return htmlItem(i, presu); }).join('') + '</ul>' : '') +
         (presu ? '<div class="subtotal"><span>Subtotal</span><span data-sub="' + t.id + '"></span></div>' : '') + '</section>';
     }).join(''));
 
@@ -506,7 +543,7 @@
   function htmlItem(i, presu) {
     const precio = E.lista.presupuesto.precios[i.id] || '';
     return '<li class="item' + (i.listo ? ' listo' : '') + '"><label class="item-check"><input type="checkbox" data-check="' + i.id + '" data-fk="ck-' + i.id + '"' + (i.listo ? ' checked' : '') + '>' +
-      '<span><span class="nombre">' + esc(i.nombre) + '</span>' + (i.texto ? '<small>' + esc(i.texto) + '</small>' : '') + '</span></label>' +
+      '<span><span class="nombre">' + esc(i.nombre) + '</span>' + (i.texto ? '<small>' + esc(i.texto) + '</small>' : '') + (i.uso ? '<small class="uso">' + i.uso + '</small>' : '') + '</span></label>' +
       '<button type="button" class="btn-icono" data-act="opciones" data-id="' + i.id + '" data-fk="op-' + i.id + '" aria-expanded="false" aria-controls="op-' + i.id +
       '" aria-label="Opciones de ' + esc(i.nombre) + '"><span class="mas" aria-hidden="true">⋯</span></button>' +
       (presu ? '<div class="item-precio"><label for="pr-' + i.id + '">Precio por ' + esc(i.base) + '</label><input id="pr-' + i.id + '" data-precio="' + i.id +
@@ -799,10 +836,11 @@
       const items = datos.items.filter(function (i) { return i.tienda === t.id; });
       if (!items.length) return;
       out.push(t.nombre.toUpperCase());
-      items.forEach(function (i) {
+      items.sort(function (a, z) { return !!a.despensa - !!z.despensa; }).forEach(function (i, pos) {
+        if (i.despensa && (!pos || !items[pos - 1].despensa)) out.push('  Despensa (revisa si ya tienes):');
         const c = L.presupuesto.activo ? costo(i) : 0;
         total += c;
-        out.push((i.listo ? '[x] ' : '[ ] ') + i.nombre + (i.texto ? ': ' + i.texto : '') + (c ? ' = ' + cop(c) : ''));
+        out.push((i.listo ? '[x] ' : '[ ] ') + i.nombre + (i.texto ? ': ' + i.texto : '') + (i.uso ? '. ' + i.uso : '') + (c ? ' = ' + cop(c) : ''));
       });
       out.push('');
     });
